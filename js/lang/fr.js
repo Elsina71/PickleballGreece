@@ -1338,3 +1338,43 @@ I18n.add('fr', {
  "È il modo più indicato su iPhone e Android: il telefono tiene la sua tastiera.": "C’est la meilleure solution sur iPhone et Android : le téléphone garde son clavier.",
  "Il Flic si abbina come una tastiera Bluetooth: è il modo più indicato se tieni il punteggio da un PC o da un Mac.": "Le Flic s’associe comme un clavier Bluetooth : c’est la meilleure solution si tu tiens le score depuis un PC ou un Mac."
 });
+
+// pulsanti Flic: canali del circolo
+I18n.add('fr', {
+ "tieni premuto": "appui long",
+ "Per usare i pulsanti Flic accedi con il tuo account (admin, gestore tornei, account del campo o socio).": "Pour utiliser les boutons Flic, connecte-toi avec ton compte (admin, gestionnaire de tournois, compte de terrain ou membre).",
+ "Primo utilizzo: crea il codice del circolo. Si fa una volta sola e non cambia più: da lì nascono gli indirizzi fissi dei 4 canali.": "Première utilisation : crée le code du club. Cela se fait une seule fois et ne change plus : il donne les adresses fixes des 4 canaux.",
+ "Crea il codice del circolo": "Créer le code du club",
+ "I pulsanti Flic non sono ancora attivi: l’admin deve aprire uno scoresheet e creare il codice del circolo (una volta sola).": "Les boutons Flic ne sont pas encore actifs : un admin doit ouvrir une feuille de match et créer le code du club (une seule fois).",
+ "Collegamento in corso…": "Connexion…",
+ "Canale {0}": "Canal {0}",
+ "in uso": "utilisé",
+ "questa partita": "ce match",
+ "libero": "libre",
+ "Scegli il canale": "Choisis le canal",
+ "della coppia di pulsanti che usi su questa partita (è scritto sull’etichetta dei pulsanti).": "de la paire de boutons que tu utilises pour ce match (il est écrit sur l’étiquette des boutons).",
+ "In ascolto sul Canale {0}": "À l’écoute sur le Canal {0}",
+ "Canale {0}: in attesa della connessione…": "Canal {0} : en attente de la connexion…",
+ "Ultimo tocco: Pulsante {0} ({1}) · {2} · {3}": "Dernier appui : Bouton {0} ({1}) · {2} · {3}",
+ "Premi un pulsante per provare.": "Appuie sur un bouton pour essayer.",
+ "Quale coppia di pulsanti usi su questa partita?": "Quelle paire de boutons utilises-tu pour ce match ?",
+ "Si gioca": "On joue",
+ "la squadra del pulsante vince lo scambio": "l’équipe du bouton gagne l’échange",
+ "annulla l’ultima azione": "annule la dernière action",
+ "azzera la partita (si conferma tenendo premuto di nuovo)": "remet le match à zéro (confirme en appuyant longuement à nouveau)",
+ "Nascondi il simulatore": "Masquer le simulateur",
+ "Prova senza pulsanti (simulatore)": "Essayer sans boutons (simulateur)",
+ "Prima volta: imposta l’app Flic per il Canale {0}": "Première fois : configure l’app Flic pour le Canal {0}",
+ "Abbina i 2 pulsanti all’app Flic del telefono che sta vicino al campo (il «ponte»: deve restare acceso e con internet).": "Associe les 2 boutons à l’app Flic du téléphone près du terrain (le « pont » : il doit rester allumé et connecté).",
+ "Nell’app Flic tocca il pulsante 1 → «Click» → azione «Internet Request»: URL = il link qui sotto, metodo POST, corpo vuoto.": "Dans l’app Flic touche le bouton 1 → « Click » → action « Internet Request » : URL = le lien ci-dessous, méthode POST, corps vide.",
+ "Fai lo stesso per «Double Click» e «Hold», poi per il pulsante 2: 6 link in tutto.": "Fais de même pour « Double Click » et « Hold », puis pour le bouton 2 : 6 liens en tout.",
+ "Attacca ai pulsanti un’etichetta «Canale {0}». Fatto: questi link sono fissi, non cambiano più, e valgono su qualsiasi telefono o computer apra lo scoresheet.": "Colle sur les boutons une étiquette « Canal {0} ». C’est fait : ces liens sont fixes, ne changent jamais et marchent sur n’importe quel téléphone ou ordinateur qui ouvre la feuille de match.",
+ "Copia tutti i 6 link": "Copier les 6 liens",
+ "Non condividere i link: chi li ha può segnare punti su quel canale.": "Ne partage pas les liens : qui les a peut marquer des points sur ce canal.",
+ "Il Canale {0} è già in uso su un altro scoresheet aperto{1}. Se lo usi anche qui, i punti di quella coppia arrivano a tutti e due. Usarlo lo stesso?": "Le Canal {0} est déjà utilisé sur une autre feuille de match ouverte{1}. Si tu l’utilises ici aussi, les points de cette paire arrivent aux deux. L’utiliser quand même ?",
+ "Canale {0}: i pulsanti di questa coppia segnano su questa partita.": "Canal {0} : les boutons de cette paire marquent sur ce match.",
+ "Creare il codice del circolo? Si fa una volta sola: poi gli indirizzi dei canali restano fissi.": "Créer le code du club ? Cela se fait une seule fois : ensuite les adresses des canaux restent fixes.",
+ "Codice del circolo creato: ora scegli il canale.": "Code du club créé : choisis maintenant le canal.",
+ "Non riuscito.": "Échec.",
+ "nessun canale": "aucun canal"
+});

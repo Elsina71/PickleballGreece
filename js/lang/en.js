@@ -1343,3 +1343,43 @@ I18n.add('en', {
  "È il modo più indicato su iPhone e Android: il telefono tiene la sua tastiera.": "Best on iPhone and Android: the phone keeps its own keyboard.",
  "Il Flic si abbina come una tastiera Bluetooth: è il modo più indicato se tieni il punteggio da un PC o da un Mac.": "The Flic pairs as a Bluetooth keyboard: best if you keep score from a PC or a Mac."
 });
+
+// pulsanti Flic: canali del circolo
+I18n.add('en', {
+ "tieni premuto": "hold",
+ "Per usare i pulsanti Flic accedi con il tuo account (admin, gestore tornei, account del campo o socio).": "To use the Flic buttons sign in with your account (admin, tournament manager, court account or member).",
+ "Primo utilizzo: crea il codice del circolo. Si fa una volta sola e non cambia più: da lì nascono gli indirizzi fissi dei 4 canali.": "First use: create the club code. It is done only once and never changes: it gives the fixed addresses of the 4 channels.",
+ "Crea il codice del circolo": "Create the club code",
+ "I pulsanti Flic non sono ancora attivi: l’admin deve aprire uno scoresheet e creare il codice del circolo (una volta sola).": "The Flic buttons are not active yet: an admin must open a scoresheet and create the club code (only once).",
+ "Collegamento in corso…": "Connecting…",
+ "Canale {0}": "Channel {0}",
+ "in uso": "in use",
+ "questa partita": "this match",
+ "libero": "free",
+ "Scegli il canale": "Choose the channel",
+ "della coppia di pulsanti che usi su questa partita (è scritto sull’etichetta dei pulsanti).": "of the pair of buttons you use on this match (it is written on the buttons' label).",
+ "In ascolto sul Canale {0}": "Listening on Channel {0}",
+ "Canale {0}: in attesa della connessione…": "Channel {0}: waiting for the connection…",
+ "Ultimo tocco: Pulsante {0} ({1}) · {2} · {3}": "Last tap: Button {0} ({1}) · {2} · {3}",
+ "Premi un pulsante per provare.": "Press a button to test.",
+ "Quale coppia di pulsanti usi su questa partita?": "Which pair of buttons do you use on this match?",
+ "Si gioca": "Play",
+ "la squadra del pulsante vince lo scambio": "the team of the button wins the rally",
+ "annulla l’ultima azione": "undo the last action",
+ "azzera la partita (si conferma tenendo premuto di nuovo)": "reset the match (confirm by holding again)",
+ "Nascondi il simulatore": "Hide the simulator",
+ "Prova senza pulsanti (simulatore)": "Try without buttons (simulator)",
+ "Prima volta: imposta l’app Flic per il Canale {0}": "First time: set up the Flic app for Channel {0}",
+ "Abbina i 2 pulsanti all’app Flic del telefono che sta vicino al campo (il «ponte»: deve restare acceso e con internet).": "Pair the 2 buttons with the Flic app of the phone near the court (the “bridge”: it must stay on and online).",
+ "Nell’app Flic tocca il pulsante 1 → «Click» → azione «Internet Request»: URL = il link qui sotto, metodo POST, corpo vuoto.": "In the Flic app tap button 1 → “Click” → action “Internet Request”: URL = the link below, method POST, empty body.",
+ "Fai lo stesso per «Double Click» e «Hold», poi per il pulsante 2: 6 link in tutto.": "Do the same for “Double Click” and “Hold”, then for button 2: 6 links in all.",
+ "Attacca ai pulsanti un’etichetta «Canale {0}». Fatto: questi link sono fissi, non cambiano più, e valgono su qualsiasi telefono o computer apra lo scoresheet.": "Put a “Channel {0}” label on the buttons. Done: these links are fixed, they never change, and they work on any phone or computer that opens the scoresheet.",
+ "Copia tutti i 6 link": "Copy all 6 links",
+ "Non condividere i link: chi li ha può segnare punti su quel canale.": "Do not share the links: whoever has them can score points on that channel.",
+ "Il Canale {0} è già in uso su un altro scoresheet aperto{1}. Se lo usi anche qui, i punti di quella coppia arrivano a tutti e due. Usarlo lo stesso?": "Channel {0} is already in use on another open scoresheet{1}. If you use it here too, that pair's points go to both. Use it anyway?",
+ "Canale {0}: i pulsanti di questa coppia segnano su questa partita.": "Channel {0}: the buttons of this pair score on this match.",
+ "Creare il codice del circolo? Si fa una volta sola: poi gli indirizzi dei canali restano fissi.": "Create the club code? It is done only once: then the channel addresses stay fixed.",
+ "Codice del circolo creato: ora scegli il canale.": "Club code created: now choose the channel.",
+ "Non riuscito.": "Failed.",
+ "nessun canale": "no channel"
+});

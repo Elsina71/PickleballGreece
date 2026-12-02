@@ -1338,3 +1338,43 @@ I18n.add('ro', {
  "È il modo più indicato su iPhone e Android: il telefono tiene la sua tastiera.": "Cea mai bună variantă pe iPhone și Android: telefonul își păstrează tastatura.",
  "Il Flic si abbina come una tastiera Bluetooth: è il modo più indicato se tieni il punteggio da un PC o da un Mac.": "Flic se asociază ca tastatură Bluetooth: cea mai bună variantă dacă ții scorul de pe un PC sau Mac."
 });
+
+// pulsanti Flic: canali del circolo
+I18n.add('ro', {
+ "tieni premuto": "ține apăsat",
+ "Per usare i pulsanti Flic accedi con il tuo account (admin, gestore tornei, account del campo o socio).": "Ca să folosești butoanele Flic, intră cu contul tău (admin, organizator de turnee, cont de teren sau membru).",
+ "Primo utilizzo: crea il codice del circolo. Si fa una volta sola e non cambia più: da lì nascono gli indirizzi fissi dei 4 canali.": "Prima utilizare: creează codul clubului. Se face o singură dată și nu se mai schimbă: din el ies adresele fixe ale celor 4 canale.",
+ "Crea il codice del circolo": "Creează codul clubului",
+ "I pulsanti Flic non sono ancora attivi: l’admin deve aprire uno scoresheet e creare il codice del circolo (una volta sola).": "Butoanele Flic nu sunt încă active: un admin trebuie să deschidă o foaie de meci și să creeze codul clubului (o singură dată).",
+ "Collegamento in corso…": "Se conectează…",
+ "Canale {0}": "Canalul {0}",
+ "in uso": "în uz",
+ "questa partita": "acest meci",
+ "libero": "liber",
+ "Scegli il canale": "Alege canalul",
+ "della coppia di pulsanti che usi su questa partita (è scritto sull’etichetta dei pulsanti).": "perechii de butoane pe care o folosești la acest meci (e scris pe eticheta butoanelor).",
+ "In ascolto sul Canale {0}": "Ascultă pe Canalul {0}",
+ "Canale {0}: in attesa della connessione…": "Canalul {0}: se așteaptă conexiunea…",
+ "Ultimo tocco: Pulsante {0} ({1}) · {2} · {3}": "Ultima apăsare: Butonul {0} ({1}) · {2} · {3}",
+ "Premi un pulsante per provare.": "Apasă un buton ca să încerci.",
+ "Quale coppia di pulsanti usi su questa partita?": "Ce pereche de butoane folosești la acest meci?",
+ "Si gioca": "Se joacă",
+ "la squadra del pulsante vince lo scambio": "echipa butonului câștigă schimbul",
+ "annulla l’ultima azione": "anulează ultima acțiune",
+ "azzera la partita (si conferma tenendo premuto di nuovo)": "resetează meciul (se confirmă ținând apăsat din nou)",
+ "Nascondi il simulatore": "Ascunde simulatorul",
+ "Prova senza pulsanti (simulatore)": "Încearcă fără butoane (simulator)",
+ "Prima volta: imposta l’app Flic per il Canale {0}": "Prima dată: configurează aplicația Flic pentru Canalul {0}",
+ "Abbina i 2 pulsanti all’app Flic del telefono che sta vicino al campo (il «ponte»: deve restare acceso e con internet).": "Asociază cele 2 butoane cu aplicația Flic a telefonului de lângă teren („podul”: trebuie să rămână pornit și cu internet).",
+ "Nell’app Flic tocca il pulsante 1 → «Click» → azione «Internet Request»: URL = il link qui sotto, metodo POST, corpo vuoto.": "În aplicația Flic atinge butonul 1 → „Click” → acțiunea „Internet Request”: URL = linkul de mai jos, metoda POST, corp gol.",
+ "Fai lo stesso per «Double Click» e «Hold», poi per il pulsante 2: 6 link in tutto.": "Fă la fel pentru „Double Click” și „Hold”, apoi pentru butonul 2: 6 linkuri în total.",
+ "Attacca ai pulsanti un’etichetta «Canale {0}». Fatto: questi link sono fissi, non cambiano più, e valgono su qualsiasi telefono o computer apra lo scoresheet.": "Lipește pe butoane o etichetă „Canalul {0}”. Gata: aceste linkuri sunt fixe, nu se schimbă niciodată și merg pe orice telefon sau calculator care deschide foaia de meci.",
+ "Copia tutti i 6 link": "Copiază toate cele 6 linkuri",
+ "Non condividere i link: chi li ha può segnare punti su quel canale.": "Nu împărți linkurile: cine le are poate marca puncte pe acel canal.",
+ "Il Canale {0} è già in uso su un altro scoresheet aperto{1}. Se lo usi anche qui, i punti di quella coppia arrivano a tutti e due. Usarlo lo stesso?": "Canalul {0} este deja folosit pe altă foaie de meci deschisă{1}. Dacă îl folosești și aici, punctele acelei perechi ajung la amândouă. Îl folosești totuși?",
+ "Canale {0}: i pulsanti di questa coppia segnano su questa partita.": "Canalul {0}: butoanele acestei perechi marchează la acest meci.",
+ "Creare il codice del circolo? Si fa una volta sola: poi gli indirizzi dei canali restano fissi.": "Creezi codul clubului? Se face o singură dată: apoi adresele canalelor rămân fixe.",
+ "Codice del circolo creato: ora scegli il canale.": "Codul clubului a fost creat: acum alege canalul.",
+ "Non riuscito.": "Nu a reușit.",
+ "nessun canale": "niciun canal"
+});

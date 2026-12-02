@@ -764,3 +764,24 @@ label, legend { font-size: .92rem; }
 .sb-flic-box > summary { cursor: pointer; font-size: 1.05rem; list-style: revert; }
 .sb-flic-box > .card.sb-flic { border: 0 !important; box-shadow: none; padding: 0; margin: 10px 0 0; background: none; }
 .sb-flic-box > .card.sb-flic > h3:first-child { display: none; }
+
+/* Pulsanti Flic: canali del circolo (stesso aspetto nelle tre app) */
+.flic-step { display: flex; align-items: center; gap: 8px; margin: 14px 0 8px; }
+.flic-n { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--primary); color: var(--primary-ink, #fff); display: inline-grid; place-items: center; font-weight: 800; font-size: .9rem; }
+.flic-chs { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px; align-items: stretch; }
+.flic-ch { flex-direction: column; gap: 2px; min-height: 58px; line-height: 1.15; }
+.flic-ch small { font-weight: 500; font-size: .75rem; opacity: .85; }
+.flic-ch-off { align-self: center; justify-self: start; }
+.flic-state { margin: 10px 0 0; }
+.flic-state.on { border-color: var(--ok, #1e7b4f); background: color-mix(in srgb, var(--ok, #1e7b4f) 12%, var(--surface, #fff)); }
+.flic-what { margin: 0 0 6px; padding-left: 1.2rem; }
+.flic-what li { margin: 3px 0; }
+.flic-setup { margin-top: 14px; border-top: 1px solid var(--border); padding-top: 10px; }
+.flic-setup > summary { cursor: pointer; }
+.flic-howto { margin: 10px 0; padding-left: 1.2rem; }
+.flic-howto li { margin: 5px 0; }
+.flic-links { margin: 10px 0; }
+.flic-links p { margin: 0 0 4px; }
+.flic-link { display: grid; grid-template-columns: 7.5em 1fr auto; gap: 8px; align-items: center; padding: 4px 0; }
+.flic-link code { word-break: break-all; font-size: .72rem; line-height: 1.3; background: var(--surface-2, rgba(0,0,0,.05)); padding: 4px 6px; border-radius: 6px; }
+@media (max-width: 520px) { .flic-link { grid-template-columns: 1fr auto; } .flic-link > span { grid-column: 1 / -1; font-weight: 600; } }

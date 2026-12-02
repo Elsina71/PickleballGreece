@@ -1343,3 +1343,43 @@ I18n.add('el', {
  "È il modo più indicato su iPhone e Android: il telefono tiene la sua tastiera.": "Ο καλύτερος τρόπος σε iPhone και Android: το τηλέφωνο κρατά το δικό του πληκτρολόγιο.",
  "Il Flic si abbina come una tastiera Bluetooth: è il modo più indicato se tieni il punteggio da un PC o da un Mac.": "Το Flic συνδέεται ως πληκτρολόγιο Bluetooth: ο καλύτερος τρόπος αν κρατάς το σκορ από PC ή Mac."
 });
+
+// pulsanti Flic: canali del circolo
+I18n.add('el', {
+ "tieni premuto": "παρατεταμένο πάτημα",
+ "Per usare i pulsanti Flic accedi con il tuo account (admin, gestore tornei, account del campo o socio).": "Για να χρησιμοποιήσεις τα κουμπιά Flic συνδέσου με τον λογαριασμό σου (admin, διαχειριστής τουρνουά, λογαριασμός γηπέδου ή μέλος).",
+ "Primo utilizzo: crea il codice del circolo. Si fa una volta sola e non cambia più: da lì nascono gli indirizzi fissi dei 4 canali.": "Πρώτη χρήση: δημιούργησε τον κωδικό του συλλόγου. Γίνεται μόνο μία φορά και δεν αλλάζει ποτέ: από αυτόν προκύπτουν οι σταθερές διευθύνσεις των 4 καναλιών.",
+ "Crea il codice del circolo": "Δημιουργία κωδικού συλλόγου",
+ "I pulsanti Flic non sono ancora attivi: l’admin deve aprire uno scoresheet e creare il codice del circolo (una volta sola).": "Τα κουμπιά Flic δεν είναι ακόμη ενεργά: ένας admin πρέπει να ανοίξει ένα φύλλο αγώνα και να δημιουργήσει τον κωδικό του συλλόγου (μία φορά).",
+ "Collegamento in corso…": "Σύνδεση…",
+ "Canale {0}": "Κανάλι {0}",
+ "in uso": "σε χρήση",
+ "questa partita": "αυτός ο αγώνας",
+ "libero": "ελεύθερο",
+ "Scegli il canale": "Διάλεξε το κανάλι",
+ "della coppia di pulsanti che usi su questa partita (è scritto sull’etichetta dei pulsanti).": "του ζευγαριού κουμπιών που χρησιμοποιείς σε αυτόν τον αγώνα (είναι γραμμένο στην ετικέτα των κουμπιών).",
+ "In ascolto sul Canale {0}": "Σε ακρόαση στο Κανάλι {0}",
+ "Canale {0}: in attesa della connessione…": "Κανάλι {0}: αναμονή σύνδεσης…",
+ "Ultimo tocco: Pulsante {0} ({1}) · {2} · {3}": "Τελευταίο πάτημα: Κουμπί {0} ({1}) · {2} · {3}",
+ "Premi un pulsante per provare.": "Πάτησε ένα κουμπί για δοκιμή.",
+ "Quale coppia di pulsanti usi su questa partita?": "Ποιο ζευγάρι κουμπιών χρησιμοποιείς σε αυτόν τον αγώνα;",
+ "Si gioca": "Παιχνίδι",
+ "la squadra del pulsante vince lo scambio": "η ομάδα του κουμπιού κερδίζει τον πόντο",
+ "annulla l’ultima azione": "αναίρεση της τελευταίας ενέργειας",
+ "azzera la partita (si conferma tenendo premuto di nuovo)": "μηδενισμός του αγώνα (επιβεβαίωση κρατώντας ξανά πατημένο)",
+ "Nascondi il simulatore": "Απόκρυψη του προσομοιωτή",
+ "Prova senza pulsanti (simulatore)": "Δοκίμασε χωρίς κουμπιά (προσομοιωτής)",
+ "Prima volta: imposta l’app Flic per il Canale {0}": "Πρώτη φορά: ρύθμισε την εφαρμογή Flic για το Κανάλι {0}",
+ "Abbina i 2 pulsanti all’app Flic del telefono che sta vicino al campo (il «ponte»: deve restare acceso e con internet).": "Σύνδεσε τα 2 κουμπιά με την εφαρμογή Flic του τηλεφώνου κοντά στο γήπεδο (η «γέφυρα»: πρέπει να μένει αναμμένο και με internet).",
+ "Nell’app Flic tocca il pulsante 1 → «Click» → azione «Internet Request»: URL = il link qui sotto, metodo POST, corpo vuoto.": "Στην εφαρμογή Flic πάτησε το κουμπί 1 → «Click» → ενέργεια «Internet Request»: URL = ο σύνδεσμος παρακάτω, μέθοδος POST, κενό σώμα.",
+ "Fai lo stesso per «Double Click» e «Hold», poi per il pulsante 2: 6 link in tutto.": "Κάνε το ίδιο για «Double Click» και «Hold», μετά για το κουμπί 2: 6 σύνδεσμοι συνολικά.",
+ "Attacca ai pulsanti un’etichetta «Canale {0}». Fatto: questi link sono fissi, non cambiano più, e valgono su qualsiasi telefono o computer apra lo scoresheet.": "Βάλε στα κουμπιά μια ετικέτα «Κανάλι {0}». Έτοιμο: αυτοί οι σύνδεσμοι είναι σταθεροί, δεν αλλάζουν ποτέ και λειτουργούν σε οποιοδήποτε τηλέφωνο ή υπολογιστή ανοίγει το φύλλο αγώνα.",
+ "Copia tutti i 6 link": "Αντιγραφή και των 6 συνδέσμων",
+ "Non condividere i link: chi li ha può segnare punti su quel canale.": "Μη μοιράζεσαι τους συνδέσμους: όποιος τους έχει μπορεί να βάλει πόντους σε εκείνο το κανάλι.",
+ "Il Canale {0} è già in uso su un altro scoresheet aperto{1}. Se lo usi anche qui, i punti di quella coppia arrivano a tutti e due. Usarlo lo stesso?": "Το Κανάλι {0} χρησιμοποιείται ήδη σε άλλο ανοιχτό φύλλο αγώνα{1}. Αν το χρησιμοποιήσεις και εδώ, οι πόντοι αυτού του ζευγαριού θα πηγαίνουν και στα δύο. Να χρησιμοποιηθεί παρ' όλα αυτά;",
+ "Canale {0}: i pulsanti di questa coppia segnano su questa partita.": "Κανάλι {0}: τα κουμπιά αυτού του ζευγαριού μετράνε σε αυτόν τον αγώνα.",
+ "Creare il codice del circolo? Si fa una volta sola: poi gli indirizzi dei canali restano fissi.": "Δημιουργία του κωδικού του συλλόγου; Γίνεται μόνο μία φορά: μετά οι διευθύνσεις των καναλιών μένουν σταθερές.",
+ "Codice del circolo creato: ora scegli il canale.": "Ο κωδικός του συλλόγου δημιουργήθηκε: τώρα διάλεξε το κανάλι.",
+ "Non riuscito.": "Δεν έγινε.",
+ "nessun canale": "χωρίς κανάλι"
+});

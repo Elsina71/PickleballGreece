@@ -1338,3 +1338,43 @@ I18n.add('ru', {
  "È il modo più indicato su iPhone e Android: il telefono tiene la sua tastiera.": "Лучший вариант для iPhone и Android: телефон сохраняет свою клавиатуру.",
  "Il Flic si abbina come una tastiera Bluetooth: è il modo più indicato se tieni il punteggio da un PC o da un Mac.": "Flic подключается как Bluetooth-клавиатура: лучший вариант, если вы ведёте счёт с ПК или Mac."
 });
+
+// pulsanti Flic: canali del circolo
+I18n.add('ru', {
+ "tieni premuto": "удержание",
+ "Per usare i pulsanti Flic accedi con il tuo account (admin, gestore tornei, account del campo o socio).": "Чтобы пользоваться кнопками Flic, войди в свою учётную запись (админ, организатор турниров, аккаунт корта или участник).",
+ "Primo utilizzo: crea il codice del circolo. Si fa una volta sola e non cambia più: da lì nascono gli indirizzi fissi dei 4 canali.": "Первое использование: создай код клуба. Это делается один раз и больше не меняется: из него получаются постоянные адреса 4 каналов.",
+ "Crea il codice del circolo": "Создать код клуба",
+ "I pulsanti Flic non sono ancora attivi: l’admin deve aprire uno scoresheet e creare il codice del circolo (una volta sola).": "Кнопки Flic ещё не включены: админ должен открыть протокол матча и создать код клуба (один раз).",
+ "Collegamento in corso…": "Подключение…",
+ "Canale {0}": "Канал {0}",
+ "in uso": "занят",
+ "questa partita": "этот матч",
+ "libero": "свободен",
+ "Scegli il canale": "Выбери канал",
+ "della coppia di pulsanti che usi su questa partita (è scritto sull’etichetta dei pulsanti).": "пары кнопок, которую ты используешь в этом матче (он написан на наклейке кнопок).",
+ "In ascolto sul Canale {0}": "Слушает Канал {0}",
+ "Canale {0}: in attesa della connessione…": "Канал {0}: ожидание подключения…",
+ "Ultimo tocco: Pulsante {0} ({1}) · {2} · {3}": "Последнее нажатие: Кнопка {0} ({1}) · {2} · {3}",
+ "Premi un pulsante per provare.": "Нажми кнопку, чтобы проверить.",
+ "Quale coppia di pulsanti usi su questa partita?": "Какую пару кнопок ты используешь в этом матче?",
+ "Si gioca": "Игра",
+ "la squadra del pulsante vince lo scambio": "команда этой кнопки выигрывает розыгрыш",
+ "annulla l’ultima azione": "отменить последнее действие",
+ "azzera la partita (si conferma tenendo premuto di nuovo)": "сбросить матч (подтверждается повторным удержанием)",
+ "Nascondi il simulatore": "Скрыть симулятор",
+ "Prova senza pulsanti (simulatore)": "Попробовать без кнопок (симулятор)",
+ "Prima volta: imposta l’app Flic per il Canale {0}": "Первый раз: настрой приложение Flic для Канала {0}",
+ "Abbina i 2 pulsanti all’app Flic del telefono che sta vicino al campo (il «ponte»: deve restare acceso e con internet).": "Подключи 2 кнопки к приложению Flic на телефоне рядом с кортом («мост»: он должен оставаться включённым и с интернетом).",
+ "Nell’app Flic tocca il pulsante 1 → «Click» → azione «Internet Request»: URL = il link qui sotto, metodo POST, corpo vuoto.": "В приложении Flic нажми кнопку 1 → «Click» → действие «Internet Request»: URL = ссылка ниже, метод POST, пустое тело.",
+ "Fai lo stesso per «Double Click» e «Hold», poi per il pulsante 2: 6 link in tutto.": "Сделай то же для «Double Click» и «Hold», затем для кнопки 2: всего 6 ссылок.",
+ "Attacca ai pulsanti un’etichetta «Canale {0}». Fatto: questi link sono fissi, non cambiano più, e valgono su qualsiasi telefono o computer apra lo scoresheet.": "Наклей на кнопки ярлык «Канал {0}». Готово: эти ссылки постоянные, никогда не меняются и работают на любом телефоне или компьютере, где открыт протокол.",
+ "Copia tutti i 6 link": "Скопировать все 6 ссылок",
+ "Non condividere i link: chi li ha può segnare punti su quel canale.": "Не передавай ссылки: у кого они есть, тот может ставить очки на этом канале.",
+ "Il Canale {0} è già in uso su un altro scoresheet aperto{1}. Se lo usi anche qui, i punti di quella coppia arrivano a tutti e due. Usarlo lo stesso?": "Канал {0} уже используется в другом открытом протоколе{1}. Если использовать его и здесь, очки этой пары попадут в оба. Всё равно использовать?",
+ "Canale {0}: i pulsanti di questa coppia segnano su questa partita.": "Канал {0}: кнопки этой пары засчитывают очки в этом матче.",
+ "Creare il codice del circolo? Si fa una volta sola: poi gli indirizzi dei canali restano fissi.": "Создать код клуба? Это делается один раз: потом адреса каналов остаются постоянными.",
+ "Codice del circolo creato: ora scegli il canale.": "Код клуба создан: теперь выбери канал.",
+ "Non riuscito.": "Не удалось.",
+ "nessun canale": "нет канала"
+});

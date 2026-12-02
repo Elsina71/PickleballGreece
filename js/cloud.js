@@ -424,6 +424,24 @@ function watchFlic(code, onEvent) {
   return () => subs.forEach(u => { try { u(); } catch (e) { /* ignora */ } });
 }
 
+// Pulsanti Flic, canali del circolo: il codice del circolo (fisso) e i canali in uso (per l'avviso)
+function watchFlicClub(cb) {
+  if (!user) { cb('', 'vietato'); return null; }
+  return onSnapshot(doc(db, 'flicClub', 'config'), s => cb(s.exists() ? String(s.data().code || '') : '', s.exists() ? '' : 'manca'),
+    e => cb('', e && e.code === 'permission-denied' ? 'vietato' : 'offline'));
+}
+// si crea una volta sola: le regole del database non ne permettono la modifica
+const setFlicClub = code => setDoc(doc(db, 'flicClub', 'config'), { code, at: Date.now() });
+function watchFlicUso(cb) {
+  if (!user) return null;
+  return onSnapshot(collection(db, 'flicUso'), s => cb(Object.fromEntries(s.docs.map(d => [d.id, d.data()]))), () => {});
+}
+const flicUsoPing = (n, sid, nome) => setDoc(doc(db, 'flicUso', 'c' + n), { sid, at: Date.now(), nome: String(nome || '').slice(0, 60) });
+async function flicUsoStop(n, sid) {
+  const r = doc(db, 'flicUso', 'c' + n), s = await getDoc(r);
+  if (s.exists() && s.data().sid === sid) await deleteDoc(r);
+}
+
 async function resetPassword(email) {
   try { await sendPasswordResetEmail(auth, email.trim()); } catch (e) { throw authError(e); }
 }
@@ -439,7 +457,7 @@ window.Cloud = {
   get scorer() { return scorer; },
   get refertoCur() { return raw.refertoCur; },
   projectId: firebaseConfig.projectId,
-  watchFlic,
+  watchFlic, watchFlicClub, setFlicClub, watchFlicUso, flicUsoPing, flicUsoStop,
   watchReferti, watchReferto, saveReferto, deleteReferto, createScorer, updateScorer, deleteScorer,
   resendVerification,
   checkVerified,

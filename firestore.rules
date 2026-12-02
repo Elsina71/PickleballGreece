@@ -130,6 +130,20 @@ service cloud.firestore {
     // Pulsanti Flic via internet: l'app Flic (Richiesta Internet) scrive un gesto; lo scoresheet lo legge e lo cancella.
     // Il codice è segreto e lungo: lo conosce solo il dispositivo che tiene il punteggio.
     // Collegamento diretto: un link per gesto (flic/{codice}/{gesto}), metodo POST senza testo (documento vuoto).
+    // Pulsanti Flic, canali del circolo: il codice segreto (fisso: si crea una volta, non si modifica) lo vedono
+    // solo gli utenti collegati; gli scoresheet aperti segnano quale canale stanno ascoltando (avviso «in uso»).
+    match /flicClub/{id} {
+      allow read: if signedIn();
+      allow create: if isAdmin() && id == 'config' && data().keys().hasOnly(['code', 'at'])
+        && data().code is string && data().code.size() >= 16 && data().code.size() <= 30 && data().code.matches('[a-z0-9]+');
+      allow update, delete: if false;
+    }
+    match /flicUso/{id} {
+      allow read: if signedIn();
+      allow create, update: if signedIn() && id in ['c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8', 'c9', 'c10']
+        && data().keys().hasOnly(['sid', 'at', 'nome']) && data().sid is string && data().sid.size() <= 32 && data().at is int && shortText(data().nome, 60);
+      allow delete: if signedIn();
+    }
     match /flic/{code}/{g}/{id} {
       allow create: if code.size() >= 16 && code.size() <= 40
         && g in ['0c', '0d', '0h', '1c', '1d', '1h']

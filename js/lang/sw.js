@@ -1338,3 +1338,43 @@ I18n.add('sw', {
  "È il modo più indicato su iPhone e Android: il telefono tiene la sua tastiera.": "Njia bora kwa iPhone na Android: simu inabaki na kibodi yake.",
  "Il Flic si abbina come una tastiera Bluetooth: è il modo più indicato se tieni il punteggio da un PC o da un Mac.": "Flic inaunganishwa kama kibodi ya Bluetooth: njia bora ukiweka alama kutoka kwenye PC au Mac."
 });
+
+// pulsanti Flic: canali del circolo
+I18n.add('sw', {
+ "tieni premuto": "bonyeza kwa muda",
+ "Per usare i pulsanti Flic accedi con il tuo account (admin, gestore tornei, account del campo o socio).": "Ili kutumia vitufe vya Flic ingia kwa akaunti yako (msimamizi, msimamizi wa mashindano, akaunti ya uwanja au mwanachama).",
+ "Primo utilizzo: crea il codice del circolo. Si fa una volta sola e non cambia più: da lì nascono gli indirizzi fissi dei 4 canali.": "Matumizi ya kwanza: tengeneza msimbo wa klabu. Hufanywa mara moja tu na haubadiliki: kutoka kwake hupatikana anwani za kudumu za vituo 4.",
+ "Crea il codice del circolo": "Tengeneza msimbo wa klabu",
+ "I pulsanti Flic non sono ancora attivi: l’admin deve aprire uno scoresheet e creare il codice del circolo (una volta sola).": "Vitufe vya Flic bado havijawashwa: msimamizi lazima afungue karatasi ya alama na atengeneze msimbo wa klabu (mara moja tu).",
+ "Collegamento in corso…": "Inaunganisha…",
+ "Canale {0}": "Kituo {0}",
+ "in uso": "kinatumika",
+ "questa partita": "mechi hii",
+ "libero": "huru",
+ "Scegli il canale": "Chagua kituo",
+ "della coppia di pulsanti che usi su questa partita (è scritto sull’etichetta dei pulsanti).": "cha jozi ya vitufe unayotumia kwenye mechi hii (kimeandikwa kwenye lebo ya vitufe).",
+ "In ascolto sul Canale {0}": "Kinasikiliza Kituo {0}",
+ "Canale {0}: in attesa della connessione…": "Kituo {0}: kinasubiri muunganisho…",
+ "Ultimo tocco: Pulsante {0} ({1}) · {2} · {3}": "Mguso wa mwisho: Kitufe {0} ({1}) · {2} · {3}",
+ "Premi un pulsante per provare.": "Bonyeza kitufe kujaribu.",
+ "Quale coppia di pulsanti usi su questa partita?": "Unatumia jozi gani ya vitufe kwenye mechi hii?",
+ "Si gioca": "Mchezo",
+ "la squadra del pulsante vince lo scambio": "timu ya kitufe inashinda pigo",
+ "annulla l’ultima azione": "tendua kitendo cha mwisho",
+ "azzera la partita (si conferma tenendo premuto di nuovo)": "anzisha upya mechi (thibitisha kwa kubonyeza kwa muda tena)",
+ "Nascondi il simulatore": "Ficha kiigaji",
+ "Prova senza pulsanti (simulatore)": "Jaribu bila vitufe (kiigaji)",
+ "Prima volta: imposta l’app Flic per il Canale {0}": "Mara ya kwanza: weka programu ya Flic kwa Kituo {0}",
+ "Abbina i 2 pulsanti all’app Flic del telefono che sta vicino al campo (il «ponte»: deve restare acceso e con internet).": "Unganisha vitufe 2 na programu ya Flic ya simu iliyo karibu na uwanja (“daraja”: lazima ibaki imewashwa na ina intaneti).",
+ "Nell’app Flic tocca il pulsante 1 → «Click» → azione «Internet Request»: URL = il link qui sotto, metodo POST, corpo vuoto.": "Kwenye programu ya Flic gusa kitufe 1 → “Click” → kitendo “Internet Request”: URL = kiungo hapa chini, njia POST, mwili tupu.",
+ "Fai lo stesso per «Double Click» e «Hold», poi per il pulsante 2: 6 link in tutto.": "Fanya vivyo hivyo kwa “Double Click” na “Hold”, kisha kwa kitufe 2: viungo 6 kwa jumla.",
+ "Attacca ai pulsanti un’etichetta «Canale {0}». Fatto: questi link sono fissi, non cambiano più, e valgono su qualsiasi telefono o computer apra lo scoresheet.": "Bandika kwenye vitufe lebo “Kituo {0}”. Imekamilika: viungo hivi ni vya kudumu, havibadiliki kamwe na vinafanya kazi kwenye simu au kompyuta yoyote inayofungua karatasi ya alama.",
+ "Copia tutti i 6 link": "Nakili viungo vyote 6",
+ "Non condividere i link: chi li ha può segnare punti su quel canale.": "Usishiriki viungo: aliye navyo anaweza kuweka alama kwenye kituo hicho.",
+ "Il Canale {0} è già in uso su un altro scoresheet aperto{1}. Se lo usi anche qui, i punti di quella coppia arrivano a tutti e due. Usarlo lo stesso?": "Kituo {0} tayari kinatumika kwenye karatasi nyingine ya alama iliyo wazi{1}. Ukikitumia hapa pia, alama za jozi hiyo zitafika kwa zote mbili. Kitumie hata hivyo?",
+ "Canale {0}: i pulsanti di questa coppia segnano su questa partita.": "Kituo {0}: vitufe vya jozi hii vinaweka alama kwenye mechi hii.",
+ "Creare il codice del circolo? Si fa una volta sola: poi gli indirizzi dei canali restano fissi.": "Tengeneza msimbo wa klabu? Hufanywa mara moja tu: kisha anwani za vituo hubaki za kudumu.",
+ "Codice del circolo creato: ora scegli il canale.": "Msimbo wa klabu umetengenezwa: sasa chagua kituo.",
+ "Non riuscito.": "Imeshindikana.",
+ "nessun canale": "hakuna kituo"
+});
