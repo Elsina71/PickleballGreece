@@ -13,6 +13,9 @@
 // telefono o computer, ognuno con la sua coppia di pulsanti, e cambiare apparecchio senza toccare l'app Flic.
 // Un canale ascoltato da un altro scoresheet aperto risulta «in uso» (avviso prima di sceglierlo).
 //
+// Ponte sul PC (Beach+ Arena, PC del tabellone LED): i Flic abbinati al PC con il programma Flic per Windows/Linux
+// e ponte_flic.py (cartella flic-ponte) mandano ogni gesto su ws://localhost:8765 allo scoresheet aperto sullo stesso PC.
+// Si ricollega da solo all'apertura se era collegato.
 // Simulatore: due pulsanti sullo schermo per provare tutto senza i Flic veri.
 (function () {
   const TAP_MS = 450;   // simulatore: un nuovo tocco entro 0,45 secondi fa parte della stessa serie
@@ -59,8 +62,17 @@
   // su questo dispositivo: inversione dei pulsanti e simulatore; il canale invece vale per questa scheda del browser
   // (così due scoresheet aperti in due schede ascoltano due canali diversi); l'ultimo scelto fa da proposta.
   const LS = 'pcm-flic2', SS = 'pcm-flic-canale';
-  let cfg = { swap: false, sim: false, ultimo: 0 };
-  try { cfg = Object.assign(cfg, JSON.parse(localStorage.getItem(LS) || '{}')); } catch (e) { /* ignora */ }
+  let cfg = { swap: false, sim: false, ultimo: 0, ws: 'ws://localhost:8765', bridge: ['', ''], ponte: false };
+  try {
+    const nuovo = localStorage.getItem(LS);
+    if (nuovo) cfg = Object.assign(cfg, JSON.parse(nuovo));
+    else {
+      // impostazioni della versione precedente (ponte sul PC e inversione): si conservano
+      const vecchio = ['bv-flic', 'pbm-flic', 'pcm-flic'].map(k => localStorage.getItem(k)).find(Boolean);
+      if (vecchio) { const o = JSON.parse(vecchio); ['ws', 'bridge', 'ponte', 'swap'].forEach(k => { if (o[k] != null) cfg[k] = o[k]; }); }
+    }
+  } catch (e) { /* ignora */ }
+  if (!Array.isArray(cfg.bridge)) cfg.bridge = ['', ''];
   const save = () => { try { localStorage.setItem(LS, JSON.stringify(cfg)); } catch (e) { /* ignora */ } };
   let canale = 0;
   try { canale = Number(sessionStorage.getItem(SS)) || 0; } catch (e) { canale = 0; }
@@ -146,6 +158,51 @@
     return u;
   }
 
+  // ---------- ponte sul PC (programma Flic + ponte_flic.py) ----------
+  let ws = null, wsState = 'off', wsRetry = null, learning = null;   // learning = { team, cb }: abbina un pulsante dal ponte
+  function connect() {
+    disconnect(true);
+    cfg.ponte = true; save();
+    wsState = 'connessione';
+    changed();
+    try { ws = new WebSocket(cfg.ws); } catch (e) { wsState = 'errore'; changed(); return; }
+    ws.onopen = () => { wsState = 'collegato'; changed(); };
+    ws.onclose = () => {
+      ws = null;
+      if (cfg.ponte) { wsState = 'riconnessione'; wsRetry = setTimeout(connect, 3000); } else wsState = 'off';
+      changed();
+    };
+    ws.onerror = () => { /* segue onclose */ };
+    ws.onmessage = ev => {
+      let m;
+      try { m = JSON.parse(ev.data); } catch (e) { return; }
+      if (!m || !m.bd) return;
+      if (learning) {
+        if (m.e === 'up') return;   // si abbina alla pressione
+        const { team, cb } = learning;
+        learning = null;
+        cfg.bridge = cfg.bridge.map(x => (x === m.bd ? '' : x));
+        cfg.bridge[team] = m.bd;
+        save(); changed();
+        if (cb) cb(m.bd);
+        return;
+      }
+      const b = cfg.bridge.indexOf(m.bd);
+      if (b < 0) return;
+      if (m.e === 'down') det.down(b);
+      else if (m.e === 'up') det.up(b);
+      else if (['click', 'double', 'hold'].includes(m.g)) fire(b, m.g);
+    };
+  }
+  function disconnect(keep) {
+    clearTimeout(wsRetry);
+    if (!keep) { cfg.ponte = false; save(); learning = null; }
+    if (ws) { const w = ws; ws = null; w.onclose = null; try { w.close(); } catch (e) { /* ignora */ } }
+    wsState = 'off';
+    changed();
+  }
+  if (cfg.ponte) setTimeout(connect, 500);
+
   // ---------- simulatore sullo schermo ----------
   document.addEventListener('pointerdown', e => {
     const el = e.target.closest && e.target.closest('[data-flic-sim]');
@@ -205,6 +262,13 @@
       const code = Array.from(crypto.getRandomValues(new Uint8Array(20)), x => 'abcdefghijkmnpqrstuvwxyz23456789'[x % 32]).join('');
       return C && C.setFlicClub ? C.setFlicClub(code) : Promise.reject(new Error('offline'));
     },
+    // ponte sul PC
+    get wsState() { return wsState; },
+    get learning() { return learning; },
+    connect(url) { if (url) { cfg.ws = url; save(); } connect(); },
+    disconnect() { disconnect(false); },
+    learnBridge(team, cb) { learning = { team, cb }; changed(); },
+    cancelLearn() { learning = null; changed(); },
     onChange(fn) { listeners.add(fn); return () => listeners.delete(fn); },
     set(k, v) { cfg[k] = v; save(); changed(); }
   };

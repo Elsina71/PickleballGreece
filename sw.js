@@ -1,7 +1,7 @@
 // Copia dell'app sul telefono: così si apre anche senza internet (es. lo scoresheet a bordo campo).
 // I file dell'app si prendono sempre prima dalla rete (versione aggiornata) e, se manca la connessione, dalla copia salvata.
 // Le librerie esterne (Firebase, icone, caratteri, PDF) hanno la versione fissa: si usa la copia salvata e la si rinnova.
-const CACHE = 'pbm-app-v2';
+const CACHE = 'pbm-app-v3';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'css/style.css', 'css/temi.css',
   'js/i18n.js', 'js/temi.js', 'js/logic.js', 'js/store.js', 'js/premi.js', 'js/demo.js', 'js/score.js', 'js/voce.js', 'js/flic.js', 'js/referto.js', 'js/app.js', 'js/cloud.js', 'js/firebase-config.js',
   'img/logo.png', 'img/favicon-64.png', 'img/apple-touch-icon.png', 'img/icon-192.png',
