@@ -1376,5 +1376,10 @@ I18n.add('pt', {
  "Creare il codice del circolo? Si fa una volta sola: poi gli indirizzi dei canali restano fissi.": "Criar o código do clube? Faz-se uma só vez: depois os endereços dos canais ficam fixos.",
  "Codice del circolo creato: ora scegli il canale.": "Código do clube criado: agora escolhe o canal.",
  "Non riuscito.": "Não foi possível.",
- "nessun canale": "sem canal"
+ "nessun canale": "sem canal",
+ "Lingua della chiamata": "Idioma da chamada",
+ "Il telefono non ha voci installate in questa lingua: si usa la voce predefinita.": "O telefone não tem vozes instaladas neste idioma: usa-se a voz predefinida.",
+ "Su questo telefono non c’è una voce maschile in questa lingua: la simulo abbassando il tono.": "Este telefone não tem voz masculina neste idioma: simulo-a baixando o tom.",
+ "Su questo telefono non c’è una voce femminile in questa lingua: la simulo alzando il tono.": "Este telefone não tem voz feminina neste idioma: simulo-a subindo o tom.",
+ "La chiamata: punti di chi serve, punti di chi riceve, numero del battitore e lato del servizio.": "A chamada: pontos de quem serve, pontos de quem recebe, número do sacador e lado do serviço."
 });

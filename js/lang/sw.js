@@ -1376,5 +1376,10 @@ I18n.add('sw', {
  "Creare il codice del circolo? Si fa una volta sola: poi gli indirizzi dei canali restano fissi.": "Tengeneza msimbo wa klabu? Hufanywa mara moja tu: kisha anwani za vituo hubaki za kudumu.",
  "Codice del circolo creato: ora scegli il canale.": "Msimbo wa klabu umetengenezwa: sasa chagua kituo.",
  "Non riuscito.": "Imeshindikana.",
- "nessun canale": "hakuna kituo"
+ "nessun canale": "hakuna kituo",
+ "Lingua della chiamata": "Lugha ya kutangaza",
+ "Il telefono non ha voci installate in questa lingua: si usa la voce predefinita.": "Simu haina sauti zilizosakinishwa kwa lugha hii: sauti ya kawaida inatumika.",
+ "Su questo telefono non c’è una voce maschile in questa lingua: la simulo abbassando il tono.": "Simu hii haina sauti ya kiume kwa lugha hii: ninaiiga kwa kushusha sauti.",
+ "Su questo telefono non c’è una voce femminile in questa lingua: la simulo alzando il tono.": "Simu hii haina sauti ya kike kwa lugha hii: ninaiiga kwa kupandisha sauti.",
+ "La chiamata: punti di chi serve, punti di chi riceve, numero del battitore e lato del servizio.": "Tangazo: pointi za anayepiga serve, pointi za anayepokea, namba ya mpiga serve na upande wa serve."
 });

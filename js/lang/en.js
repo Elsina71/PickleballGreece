@@ -1381,5 +1381,10 @@ I18n.add('en', {
  "Creare il codice del circolo? Si fa una volta sola: poi gli indirizzi dei canali restano fissi.": "Create the club code? It is done only once: then the channel addresses stay fixed.",
  "Codice del circolo creato: ora scegli il canale.": "Club code created: now choose the channel.",
  "Non riuscito.": "Failed.",
- "nessun canale": "no channel"
+ "nessun canale": "no channel",
+ "Lingua della chiamata": "Calling language",
+ "Il telefono non ha voci installate in questa lingua: si usa la voce predefinita.": "This phone has no voices installed in this language: the default voice is used.",
+ "Su questo telefono non c’è una voce maschile in questa lingua: la simulo abbassando il tono.": "This phone has no male voice in this language: I simulate it by lowering the pitch.",
+ "Su questo telefono non c’è una voce femminile in questa lingua: la simulo alzando il tono.": "This phone has no female voice in this language: I simulate it by raising the pitch.",
+ "La chiamata: punti di chi serve, punti di chi riceve, numero del battitore e lato del servizio.": "The call: server's points, receiver's points, server number and serving side."
 });

@@ -1381,5 +1381,10 @@ I18n.add('el', {
  "Creare il codice del circolo? Si fa una volta sola: poi gli indirizzi dei canali restano fissi.": "Δημιουργία του κωδικού του συλλόγου; Γίνεται μόνο μία φορά: μετά οι διευθύνσεις των καναλιών μένουν σταθερές.",
  "Codice del circolo creato: ora scegli il canale.": "Ο κωδικός του συλλόγου δημιουργήθηκε: τώρα διάλεξε το κανάλι.",
  "Non riuscito.": "Δεν έγινε.",
- "nessun canale": "χωρίς κανάλι"
+ "nessun canale": "χωρίς κανάλι",
+ "Lingua della chiamata": "Γλώσσα εκφώνησης",
+ "Il telefono non ha voci installate in questa lingua: si usa la voce predefinita.": "Το τηλέφωνο δεν έχει εγκατεστημένες φωνές σε αυτή τη γλώσσα: χρησιμοποιείται η προεπιλεγμένη φωνή.",
+ "Su questo telefono non c’è una voce maschile in questa lingua: la simulo abbassando il tono.": "Σε αυτό το τηλέφωνο δεν υπάρχει ανδρική φωνή σε αυτή τη γλώσσα: τη μιμούμαι χαμηλώνοντας τον τόνο.",
+ "Su questo telefono non c’è una voce femminile in questa lingua: la simulo alzando il tono.": "Σε αυτό το τηλέφωνο δεν υπάρχει γυναικεία φωνή σε αυτή τη γλώσσα: τη μιμούμαι ανεβάζοντας τον τόνο.",
+ "La chiamata: punti di chi serve, punti di chi riceve, numero del battitore e lato del servizio.": "Η εκφώνηση: πόντοι του σερβιρίσματος, πόντοι του υποδεχόμενου, αριθμός σερβίς και πλευρά."
 });

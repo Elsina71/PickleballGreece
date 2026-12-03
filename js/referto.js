@@ -242,29 +242,30 @@
     const after = Score.replay(r.cfg, r.ev);
     let txt = V().announce(before, after, r.nomi, kind);
     const last = r.ev[r.ev.length - 1] || '';
-    if (kind !== 'undo' && last[0] === 'T') txt = `Timeout, ${V().teamText(r.nomi[Number(last[1])])}.`;
-    if (kind !== 'undo' && last === 'C') txt = `Ends changed. ${V().callText(after.cur)}.`;
+    if (kind !== 'undo' && last[0] === 'T') txt = V().frase('timeout', V().teamText(r.nomi[Number(last[1])]));
+    if (kind !== 'undo' && last === 'C') txt = `${V().frase('ccDone')} ${V().callText(after.cur)}.`;
     V().say(txt);
   }
-  const SAMPLE = 'nine, seven, two, left.';
   // scelta della voce: stile (donna/uomo, calda/squillante), voce del dispositivo, tono e velocità
   function voicePanel() {
     const v = V();
     if (!v || !v.supported()) return '';
     const P = v.pref, vs = v.voices(), k = v.setup(), st = v.STILI.find(x => x.id === P.stile) || v.STILI[1];
     const gl = g => (g === 'F' ? T("donna") : g === 'M' ? T("uomo") : '?');
-    const note = !vs.length ? T("Il telefono non ha voci inglesi installate: si usa la voce predefinita.")
-      : !k.sameGender && !P.voce ? (st.g === 'M' ? T("Su questo telefono non c’è una voce inglese maschile: la simulo abbassando il tono.") : T("Su questo telefono non c’è una voce inglese femminile: la simulo alzando il tono.")) : '';
+    const note = !vs.length ? T("Il telefono non ha voci installate in questa lingua: si usa la voce predefinita.")
+      : !k.sameGender && !P.voce ? (st.g === 'M' ? T("Su questo telefono non c’è una voce maschile in questa lingua: la simulo abbassando il tono.") : T("Su questo telefono non c’è una voce femminile in questa lingua: la simulo alzando il tono.")) : '';
     return `<div class="card voce-panel">
       <div class="actions wrap"><button class="btn ${v.on ? 'primary' : ''}" data-action="ref-voice">${H.icon(v.on ? 'volume' : 'volume-off')} ${v.on ? T("Chiamata vocale: attiva") : T("Chiamata vocale: spenta")}</button>
         <button class="btn" data-action="ref-voice-test">${H.icon('player-play')} ${T("Prova")}</button></div>
+      <div class="row voce-row">
+        <label>${T("Lingua della chiamata")}<select data-voce="lingua">${Object.entries(v.LINGUE).map(([c, x]) => `<option value="${c}" ${c === v.lingua ? 'selected' : ''}>${x.label}</option>`).join('')}</select></label></div>
       <div class="row voce-row">
         <label>${T("Stile della voce")}<select data-voce="stile">${v.STILI.map(x => `<option value="${x.id}" ${x.id === st.id ? 'selected' : ''}>${T(x.label)}</option>`).join('')}</select></label>
         <label>${T("Voce del telefono")}<select data-voce="voce"><option value="">${T("Automatica (secondo lo stile)")}</option>${vs.map(x => `<option value="${H.esc(x.uri)}" ${x.uri === P.voce ? 'selected' : ''}>${H.esc(x.name)} · ${H.esc(x.lang)} (${gl(x.g)})</option>`).join('')}</select></label></div>
       <div class="row voce-row">
         <label>${T("Tono: calda ↔ squillante")}<input type="range" data-voce="tono" min="-4" max="4" step="1" value="${Number(P.tono) || 0}"></label>
         <label>${T("Velocità: lenta ↔ rapida")}<input type="range" data-voce="vel" min="0.7" max="1.4" step="0.05" value="${Number(P.vel) || 1}"></label></div>
-      <p class="muted small">${T("La chiamata è in inglese: punti di chi serve, punti di chi riceve, numero del battitore e lato del servizio.")}${note ? ' ' + note : ''}</p></div>`;
+      <p class="muted small">${T("La chiamata: punti di chi serve, punti di chi riceve, numero del battitore e lato del servizio.")}${note ? ' ' + note : ''}</p></div>`;
   }
   // modifiche ai comandi della voce: si salvano e si fa sentire subito la prova
   document.addEventListener('change', e => {
@@ -273,7 +274,7 @@
     const k = el.dataset.voce;
     V().setPref(k, el.type === 'range' ? Number(el.value) : el.value);
     if (k === 'stile') V().setPref('voce', '');
-    V().say(SAMPLE, true);
+    V().say(V().frase('sample'), true);
     if (H) H.render();
   });
   if (window.Voce) window.Voce.onVoices(() => { if (/^#\/referto/.test(location.hash) && ui.voiceOpen && H) H.render(); });
@@ -299,7 +300,7 @@
     if (!r.ev.length && ui.undoReset && ui.undoReset.r === r) {
       r.ev = ui.undoReset.ev; ui.undoReset = null;
       persist(); H.render();
-      if (V()) V().say(`Match restored. ${V().callText(Score.replay(r.cfg, r.ev).cur)}.`);
+      if (V()) V().say(`${V().frase('restored')} ${V().callText(Score.replay(r.cfg, r.ev).cur)}.`);
       return;
     }
     if (!r.ev.length) return;
@@ -317,7 +318,7 @@
     clearTimeout(ui.resetTimer);
     ui.resetTimer = setTimeout(() => { ui.reset = null; H.render(); }, 5000);
     H.render();
-    if (V()) V().say('Reset the match? Hold the button again to confirm.', true);
+    if (V()) V().say(V().frase('askReset'), true);
   }
   function doReset() {
     const r = cur();
@@ -327,7 +328,7 @@
     r.ev = [];
     if (!r.libero && r.stato === 'finito') r.stato = 'live';
     persist(true); H.render();
-    if (V()) V().say('Match reset.', true);
+    if (V()) V().say(V().frase('reset'), true);
     H.toast(T("Partita azzerata: due tocchi (o Annulla) la ripristinano."), 'ok');
   }
   const resetBanner = () => (ui.reset ? `<div class="notice warn-box sb-banner">${H.icon('alert-triangle')} <span><strong>${T("Azzerare la partita?")}</strong> ${T("Conferma con un’altra pressione lunga entro 5 secondi, oppure qui.")}</span>
@@ -473,12 +474,12 @@
     'ref-voice': () => {
       if (!V()) return;
       V().setOn(!V().on);
-      if (V().on) { const r = cur(), G = r && r.cfg && Score.replay(r.cfg, r.ev).cur; V().say(G ? V().callText(G) + '.' : 'Voice on.'); }
+      if (V().on) { const r = cur(), G = r && r.cfg && Score.replay(r.cfg, r.ev).cur; V().say(G ? V().callText(G) + '.' : V().frase('on')); }
       else if (window.speechSynthesis) speechSynthesis.cancel();
       H.render();
     },
     'ref-voice-panel': () => { ui.voiceOpen = !ui.voiceOpen; H.render(); },
-    'ref-voice-test': () => { if (V()) V().say(SAMPLE, true); },
+    'ref-voice-test': () => { if (V()) V().say(V().frase('sample'), true); },
     'ref-undo': () => undo(),
     'ref-reset': () => askReset(),
     'ref-reset-ok': () => doReset(),

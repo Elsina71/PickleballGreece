@@ -1376,5 +1376,10 @@ I18n.add('ro', {
  "Creare il codice del circolo? Si fa una volta sola: poi gli indirizzi dei canali restano fissi.": "Creezi codul clubului? Se face o singură dată: apoi adresele canalelor rămân fixe.",
  "Codice del circolo creato: ora scegli il canale.": "Codul clubului a fost creat: acum alege canalul.",
  "Non riuscito.": "Nu a reușit.",
- "nessun canale": "niciun canal"
+ "nessun canale": "niciun canal",
+ "Lingua della chiamata": "Limba anunțului",
+ "Il telefono non ha voci installate in questa lingua: si usa la voce predefinita.": "Telefonul nu are voci instalate în această limbă: se folosește vocea implicită.",
+ "Su questo telefono non c’è una voce maschile in questa lingua: la simulo abbassando il tono.": "Pe acest telefon nu există o voce masculină în această limbă: o simulez coborând tonul.",
+ "Su questo telefono non c’è una voce femminile in questa lingua: la simulo alzando il tono.": "Pe acest telefon nu există o voce feminină în această limbă: o simulez ridicând tonul.",
+ "La chiamata: punti di chi serve, punti di chi riceve, numero del battitore e lato del servizio.": "Anunțul: punctele celui care servește, punctele celui care primește, numărul servitorului și partea serviciului."
 });
