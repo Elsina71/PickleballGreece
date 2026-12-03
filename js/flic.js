@@ -136,7 +136,10 @@
     const want = handler && club && canale && C && C.watchFlic ? canaleCode(club, canale) : '';
     if (want === listening) return;   // già a posto (lo scoresheet chiama spesso: niente ridisegni inutili)
     if (netUnsub) { netUnsub(); netUnsub = null; }
+    const was = listening;
     listening = want;
+    // scoresheet chiuso (o senza canale): smette di segnalare il canale «in uso» e lo libera subito
+    if (!want) { if (was && was !== 'x') usoStop(); else { clearInterval(usoTimer); usoTimer = null; } }
     if (want) {
       netUnsub = C.watchFlic(want, g => {
         const b = Number(g[0]), gest = { c: 'click', d: 'double', h: 'hold' }[g[1]];
@@ -165,7 +168,8 @@
     const C = cloud();
     clearInterval(usoTimer);
     if (!listening || !C || !C.flicUsoPing) return;
-    const n = canale, go = () => C.flicUsoPing(n, sid, nome).catch(() => {});
+    // a schermo spento (o app in secondo piano) non si scrive nulla: meno chiamate al database
+    const n = canale, go = () => { if (!document.hidden) C.flicUsoPing(n, sid, nome).catch(() => {}); };
     go();
     usoTimer = setInterval(go, USO_MS);
   }
@@ -175,6 +179,10 @@
     if (C && C.flicUsoStop && canale) C.flicUsoStop(canale, sid).catch(() => {});
   }
   window.addEventListener('pagehide', () => { if (listening) usoStop(); });
+  // si riaccende lo schermo: il segnale riparte subito
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && listening && usoTimer) usoPing(); });
+  // l'elenco dei canali in uso si ascolta solo con lo scoresheet aperto
+  function unwatchUso() { if (usoUnsub) { try { usoUnsub(); } catch (e) { /* ignora */ } usoUnsub = null; usoKey = '{}'; uso = {}; } }
   // canale n occupato da un altro scoresheet aperto (non questo)? -> { nome, at } oppure null
   function occupato(n) {
     const u = uso['c' + n];
@@ -255,7 +263,7 @@
     setHandler(fn, who) {
       handler = fn; if (!fn) det.reset();
       if (who != null) nome = String(who).slice(0, 60);
-      if (fn) { watchClub(); watchPriv(); watchUso(); }
+      if (fn) { watchClub(); watchPriv(); watchUso(); } else unwatchUso();
       restart();
     },
     get canale() { return canale; },
