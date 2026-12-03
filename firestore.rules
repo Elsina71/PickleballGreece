@@ -132,15 +132,23 @@ service cloud.firestore {
     // Collegamento diretto: un link per gesto (flic/{codice}/{gesto}), metodo POST senza testo (documento vuoto).
     // Pulsanti Flic, canali del circolo: il codice segreto (fisso: si crea una volta, non si modifica) lo vedono
     // solo gli utenti collegati; gli scoresheet aperti segnano quale canale stanno ascoltando (avviso «in uso»).
+    // Canale 4 dei pulsanti Flic: privato del titolare (solo il suo account lo vede e lo ascolta).
+    // Email verificata, oppure account admin (un estraneo non può registrarsi con questa email e diventare admin).
+    function flicOwner() {
+      return request.auth != null && request.auth.token.email is string
+        && request.auth.token.email.lower() == 'pierpaolomurgioni@gmail.com'
+        && (request.auth.token.email_verified == true || isAdmin());
+    }
+    function flicCanaleOk(code) { return !code.matches('.*-c4') || flicOwner(); }
     match /flicClub/{id} {
-      allow read: if signedIn();
+      allow read: if id == 'privato' ? flicOwner() : (signedIn());
       allow create: if isAdmin() && id == 'config' && data().keys().hasOnly(['code', 'at'])
         && data().code is string && data().code.size() >= 16 && data().code.size() <= 30 && data().code.matches('[a-z0-9]+');
       allow update, delete: if false;
     }
     match /flicUso/{id} {
       allow read: if signedIn();
-      allow create, update: if signedIn() && id in ['c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8', 'c9', 'c10']
+      allow create, update: if (id != 'c4' || flicOwner()) && signedIn() && id in ['c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8', 'c9', 'c10']
         && data().keys().hasOnly(['sid', 'at', 'nome']) && data().sid is string && data().sid.size() <= 32 && data().at is int && shortText(data().nome, 60);
       allow delete: if signedIn();
     }
@@ -148,13 +156,13 @@ service cloud.firestore {
       allow create: if code.size() >= 16 && code.size() <= 40
         && g in ['0c', '0d', '0h', '1c', '1d', '1h']
         && request.resource.data.keys().size() == 0;
-      allow read, delete: if code.size() >= 16 && code.size() <= 40 && g in ['0c', '0d', '0h', '1c', '1d', '1h'];
+      allow read, delete: if code.size() >= 16 && code.size() <= 40 && g in ['0c', '0d', '0h', '1c', '1d', '1h'] && flicCanaleOk(code);
     }
     match /flic/{code}/ev/{id} {
       allow create: if code.size() >= 16 && code.size() <= 40
         && request.resource.data.keys().hasOnly(['g'])
         && request.resource.data.g in ['0c', '0d', '0h', '1c', '1d', '1h'];
-      allow read, delete: if code.size() >= 16 && code.size() <= 40;
+      allow read, delete: if code.size() >= 16 && code.size() <= 40 && flicCanaleOk(code);
     }
 
     match /referti/{id} {

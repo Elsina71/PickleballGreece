@@ -1381,5 +1381,6 @@ I18n.add('ru', {
  "Il telefono non ha voci installate in questa lingua: si usa la voce predefinita.": "На телефоне нет голосов на этом языке: используется голос по умолчанию.",
  "Su questo telefono non c’è una voce maschile in questa lingua: la simulo abbassando il tono.": "На этом телефоне нет мужского голоса на этом языке: имитирую его, понижая тон.",
  "Su questo telefono non c’è una voce femminile in questa lingua: la simulo alzando il tono.": "На этом телефоне нет женского голоса на этом языке: имитирую его, повышая тон.",
- "La chiamata: punti di chi serve, punti di chi riceve, numero del battitore e lato del servizio.": "Объявление: очки подающего, очки принимающего, номер подающего и сторона подачи."
+ "La chiamata: punti di chi serve, punti di chi riceve, numero del battitore e lato del servizio.": "Объявление: очки подающего, очки принимающего, номер подающего и сторона подачи.",
+ "privato": "личный"
 });

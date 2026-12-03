@@ -1381,5 +1381,6 @@ I18n.add('ro', {
  "Il telefono non ha voci installate in questa lingua: si usa la voce predefinita.": "Telefonul nu are voci instalate în această limbă: se folosește vocea implicită.",
  "Su questo telefono non c’è una voce maschile in questa lingua: la simulo abbassando il tono.": "Pe acest telefon nu există o voce masculină în această limbă: o simulez coborând tonul.",
  "Su questo telefono non c’è una voce femminile in questa lingua: la simulo alzando il tono.": "Pe acest telefon nu există o voce feminină în această limbă: o simulez ridicând tonul.",
- "La chiamata: punti di chi serve, punti di chi riceve, numero del battitore e lato del servizio.": "Anunțul: punctele celui care servește, punctele celui care primește, numărul servitorului și partea serviciului."
+ "La chiamata: punti di chi serve, punti di chi riceve, numero del battitore e lato del servizio.": "Anunțul: punctele celui care servește, punctele celui care primește, numărul servitorului și partea serviciului.",
+ "privato": "privat"
 });

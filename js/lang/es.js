@@ -1381,5 +1381,6 @@ I18n.add('es', {
  "Il telefono non ha voci installate in questa lingua: si usa la voce predefinita.": "El teléfono no tiene voces instaladas en este idioma: se usa la voz predeterminada.",
  "Su questo telefono non c’è una voce maschile in questa lingua: la simulo abbassando il tono.": "Este teléfono no tiene voz masculina en este idioma: la simulo bajando el tono.",
  "Su questo telefono non c’è una voce femminile in questa lingua: la simulo alzando il tono.": "Este teléfono no tiene voz femenina en este idioma: la simulo subiendo el tono.",
- "La chiamata: punti di chi serve, punti di chi riceve, numero del battitore e lato del servizio.": "El canto: puntos de quien saca, puntos de quien recibe, número del sacador y lado del saque."
+ "La chiamata: punti di chi serve, punti di chi riceve, numero del battitore e lato del servizio.": "El canto: puntos de quien saca, puntos de quien recibe, número del sacador y lado del saque.",
+ "privato": "privado"
 });

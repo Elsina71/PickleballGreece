@@ -406,7 +406,7 @@
     // 1 · il canale
     const chip = k => { const o = F.occupato(k);
       return `<button type="button" class="btn flic-ch ${k === n ? 'primary' : ''}" data-action="ref-flic-ch" data-n="${k}" aria-pressed="${k === n}">
-        <strong>${T("Canale {0}", [k])}</strong>${o ? `<small>${T("in uso")}${o.nome ? ': ' + H.esc(o.nome) : ''}</small>` : k === n ? `<small>${T("questa partita")}</small>` : `<small>${T("libero")}</small>`}</button>`; };
+        <strong>${k === F.privato.n ? '🔒 ' : ''}${T("Canale {0}", [k])}</strong>${k === F.privato.n && k !== n && !o ? `<small>${T("privato")}</small>` : o ? `<small>${T("in uso")}${o.nome ? ': ' + H.esc(o.nome) : ''}</small>` : k === n ? `<small>${T("questa partita")}</small>` : `<small>${T("libero")}</small>`}</button>`; };
     const status = !n ? `<div class="notice flic-state off">${H.icon('hand-click')} <span><strong>${T("Scegli il canale")}</strong> ${T("della coppia di pulsanti che usi su questa partita (è scritto sull’etichetta dei pulsanti).")}</span></div>`
       : `<div class="notice flic-state ${F.live ? 'on' : ''}">${F.live ? '🟢' : '⚪'} <span><strong>${F.live ? T("In ascolto sul Canale {0}", [n]) : T("Canale {0}: in attesa della connessione…", [n])}</strong><br>
           <span class="small">${F.last ? T("Ultimo tocco: Pulsante {0} ({1}) · {2} · {3}", [F.last.b + 1, H.esc(teamLabel(r, team(F.last.b))), G[F.last.g], new Date(F.last.at).toLocaleTimeString()]) : T("Premi un pulsante per provare.")}</span></span></div>`;
@@ -418,7 +418,7 @@
     return `<section class="card sb-flic">
       <h3>${H.icon('hand-click')} ${T("Pulsanti Flic")}</h3>
       <p class="flic-step"><span class="flic-n">1</span> <strong>${T("Quale coppia di pulsanti usi su questa partita?")}</strong></p>
-      <div class="flic-chs">${Array.from({ length: F.CANALI }, (_, i) => chip(i + 1)).join('')}
+      <div class="flic-chs">${Array.from({ length: F.CANALI }, (_, i) => i + 1).filter(F.visibile).map(chip).join('')}
         ${n ? `<button type="button" class="btn small flic-ch-off" data-action="ref-flic-ch" data-n="0">${T("Nessuno")}</button>` : ''}</div>
       ${status}
       <p class="flic-step"><span class="flic-n">2</span> <strong>${T("Si gioca")}</strong></p>

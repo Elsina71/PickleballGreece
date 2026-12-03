@@ -1381,5 +1381,6 @@ I18n.add('de', {
  "Il telefono non ha voci installate in questa lingua: si usa la voce predefinita.": "Auf diesem Telefon sind keine Stimmen in dieser Sprache installiert: Es wird die Standardstimme verwendet.",
  "Su questo telefono non c’è una voce maschile in questa lingua: la simulo abbassando il tono.": "Auf diesem Telefon gibt es keine männliche Stimme in dieser Sprache: Ich simuliere sie mit tieferer Tonhöhe.",
  "Su questo telefono non c’è una voce femminile in questa lingua: la simulo alzando il tono.": "Auf diesem Telefon gibt es keine weibliche Stimme in dieser Sprache: Ich simuliere sie mit höherer Tonhöhe.",
- "La chiamata: punti di chi serve, punti di chi riceve, numero del battitore e lato del servizio.": "Die Ansage: Punkte des Aufschlägers, Punkte des Rückschlägers, Aufschlägernummer und Aufschlagseite."
+ "La chiamata: punti di chi serve, punti di chi riceve, numero del battitore e lato del servizio.": "Die Ansage: Punkte des Aufschlägers, Punkte des Rückschlägers, Aufschlägernummer und Aufschlagseite.",
+ "privato": "privat"
 });

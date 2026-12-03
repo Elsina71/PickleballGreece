@@ -1386,5 +1386,6 @@ I18n.add('en', {
  "Il telefono non ha voci installate in questa lingua: si usa la voce predefinita.": "This phone has no voices installed in this language: the default voice is used.",
  "Su questo telefono non c’è una voce maschile in questa lingua: la simulo abbassando il tono.": "This phone has no male voice in this language: I simulate it by lowering the pitch.",
  "Su questo telefono non c’è una voce femminile in questa lingua: la simulo alzando il tono.": "This phone has no female voice in this language: I simulate it by raising the pitch.",
- "La chiamata: punti di chi serve, punti di chi riceve, numero del battitore e lato del servizio.": "The call: server's points, receiver's points, server number and serving side."
+ "La chiamata: punti di chi serve, punti di chi riceve, numero del battitore e lato del servizio.": "The call: server's points, receiver's points, server number and serving side.",
+ "privato": "private"
 });

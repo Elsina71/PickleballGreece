@@ -12,6 +12,8 @@
 // ogni scoresheet sceglie quale canale ascoltare. Così si possono aprire più scoresheet insieme, anche sullo stesso
 // telefono o computer, ognuno con la sua coppia di pulsanti, e cambiare apparecchio senza toccare l'app Flic.
 // Un canale ascoltato da un altro scoresheet aperto risulta «in uso» (avviso prima di sceglierlo).
+// CANALE PRIVATO: il Canale 4 è del solo account del titolare (deciso nelle regole del database, non qui):
+// chi entra con un altro account non lo vede e il database non gli permette di ascoltarlo.
 //
 // Ponte sul PC (Beach+ Arena, PC del tabellone LED): i Flic abbinati al PC con il programma Flic per Windows/Linux
 // e ponte_flic.py (cartella flic-ponte) mandano ogni gesto su ws://localhost:8765 allo scoresheet aperto sullo stesso PC.
@@ -21,6 +23,7 @@
   const TAP_MS = 450;   // simulatore: un nuovo tocco entro 0,45 secondi fa parte della stessa serie
   const HOLD_MS = 1000; // simulatore: tenuto premuto almeno 1 secondo = pressione lunga
   const CANALI = 4;    // canali del circolo: una coppia di pulsanti per canale (si possono aumentare senza toccare i primi)
+  const PRIVATO = 4;   // il canale privato del titolare
   const USO_MS = 45000;      // ogni quanto lo scoresheet ricorda che sta usando il canale
   const USO_VECCHIO = 120000; // oltre questo tempo senza segnali il canale si considera libero
 
@@ -103,6 +106,27 @@
       clubState = st;
       restart(); changed();
     }) || null;
+  }
+
+  // ---------- canale privato (solo l'account del titolare) ----------
+  // si chiede al database se questo account può leggere flicClub/privato: sì = è il titolare
+  let privOk = false, privFor = null;
+  const mioUid = () => { const C = cloud(); return (C && C.myUid && C.myUid()) || ''; };
+  const visibile = n => Number(n) !== PRIVATO || privOk;
+  function watchPriv() {
+    const C = cloud(), u = mioUid();
+    if (!C || !C.flicPrivatoOk || privFor === u) return;
+    privFor = u;
+    const done = ok => {
+      if (privFor !== u) return;
+      const was = privOk;
+      privOk = !!ok;
+      // non è il titolare: questo scoresheet smette di ascoltare il canale privato
+      if (!privOk && canale === PRIVATO) { if (listening) usoStop(); canale = 0; try { sessionStorage.setItem(SS, '0'); } catch (e) { /* ignora */ } restart(); }
+      if (was !== privOk) changed();
+    };
+    if (!u) { done(false); return; }
+    C.flicPrivatoOk().then(done, () => { privFor = null; });
   }
 
   // ---------- ascolto del canale ----------
@@ -222,7 +246,7 @@
   document.addEventListener('pointercancel', simUp);
   document.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest('[data-flic-sim]')) e.preventDefault(); });
 
-  window.addEventListener('cloud-ready', () => { if (handler) { watchClub(); watchUso(); restart(); } });
+  window.addEventListener('cloud-ready', () => { if (handler) { watchClub(); watchPriv(); watchUso(); restart(); } });
 
   window.Flic = {
     Detector, TAP_MS, HOLD_MS, CANALI,
@@ -231,14 +255,14 @@
     setHandler(fn, who) {
       handler = fn; if (!fn) det.reset();
       if (who != null) nome = String(who).slice(0, 60);
-      if (fn) { watchClub(); watchUso(); }
+      if (fn) { watchClub(); watchPriv(); watchUso(); }
       restart();
     },
     get canale() { return canale; },
-    get proposta() { return cfg.ultimo || 0; },
+    get proposta() { return cfg.ultimo && visibile(cfg.ultimo) ? cfg.ultimo : 0; },
     setCanale(n) {
       n = Number(n) || 0;
-      if (!(n >= 1 && n <= CANALI)) n = 0;
+      if (!(n >= 1 && n <= CANALI) || !visibile(n)) n = 0;
       if (listening) usoStop();
       canale = n;
       try { sessionStorage.setItem(SS, String(n)); } catch (e) { /* ignora */ }
@@ -247,6 +271,9 @@
       restart();
     },
     occupato,
+    visibile,
+    // canale privato: { n, mio } (mio = chi usa l'app è il titolare e lo vede)
+    get privato() { return { n: PRIVATO, mio: privOk }; },
     get club() { return clubState; },
     get live() { return !!netUnsub; },
     get last() { return last; },
