@@ -1382,5 +1382,9 @@ I18n.add('fr', {
  "Su questo telefono non c’è una voce maschile in questa lingua: la simulo abbassando il tono.": "Ce téléphone n’a pas de voix masculine dans cette langue : je la simule en baissant le ton.",
  "Su questo telefono non c’è una voce femminile in questa lingua: la simulo alzando il tono.": "Ce téléphone n’a pas de voix féminine dans cette langue : je la simule en montant le ton.",
  "La chiamata: punti di chi serve, punti di chi riceve, numero del battitore e lato del servizio.": "L’annonce : points du serveur, points du receveur, numéro du serveur et côté du service.",
- "privato": "privé"
+ "privato": "privé",
+ "SERVE": "SERVICE",
+ "RICEVE": "RETOUR",
+ "Esci dal tabellone": "Quitter le tableau",
+ "Per il tutto schermo su iPhone: Condividi → Aggiungi alla schermata Home": "Plein écran sur iPhone : Partager → Sur l’écran d’accueil"
 });

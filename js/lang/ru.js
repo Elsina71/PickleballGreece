@@ -1382,5 +1382,9 @@ I18n.add('ru', {
  "Su questo telefono non c’è una voce maschile in questa lingua: la simulo abbassando il tono.": "На этом телефоне нет мужского голоса на этом языке: имитирую его, понижая тон.",
  "Su questo telefono non c’è una voce femminile in questa lingua: la simulo alzando il tono.": "На этом телефоне нет женского голоса на этом языке: имитирую его, повышая тон.",
  "La chiamata: punti di chi serve, punti di chi riceve, numero del battitore e lato del servizio.": "Объявление: очки подающего, очки принимающего, номер подающего и сторона подачи.",
- "privato": "личный"
+ "privato": "личный",
+ "SERVE": "ПОДАЧА",
+ "RICEVE": "ПРИЁМ",
+ "Esci dal tabellone": "Закрыть табло",
+ "Per il tutto schermo su iPhone: Condividi → Aggiungi alla schermata Home": "Полный экран на iPhone: Поделиться → На экран «Домой»"
 });

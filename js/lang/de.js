@@ -1382,5 +1382,9 @@ I18n.add('de', {
  "Su questo telefono non c’è una voce maschile in questa lingua: la simulo abbassando il tono.": "Auf diesem Telefon gibt es keine männliche Stimme in dieser Sprache: Ich simuliere sie mit tieferer Tonhöhe.",
  "Su questo telefono non c’è una voce femminile in questa lingua: la simulo alzando il tono.": "Auf diesem Telefon gibt es keine weibliche Stimme in dieser Sprache: Ich simuliere sie mit höherer Tonhöhe.",
  "La chiamata: punti di chi serve, punti di chi riceve, numero del battitore e lato del servizio.": "Die Ansage: Punkte des Aufschlägers, Punkte des Rückschlägers, Aufschlägernummer und Aufschlagseite.",
- "privato": "privat"
+ "privato": "privat",
+ "SERVE": "AUFSCHLAG",
+ "RICEVE": "RETURN",
+ "Esci dal tabellone": "Anzeigetafel schließen",
+ "Per il tutto schermo su iPhone: Condividi → Aggiungi alla schermata Home": "Vollbild auf dem iPhone: Teilen → Zum Home-Bildschirm"
 });

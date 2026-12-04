@@ -1382,5 +1382,9 @@ I18n.add('ro', {
  "Su questo telefono non c’è una voce maschile in questa lingua: la simulo abbassando il tono.": "Pe acest telefon nu există o voce masculină în această limbă: o simulez coborând tonul.",
  "Su questo telefono non c’è una voce femminile in questa lingua: la simulo alzando il tono.": "Pe acest telefon nu există o voce feminină în această limbă: o simulez ridicând tonul.",
  "La chiamata: punti di chi serve, punti di chi riceve, numero del battitore e lato del servizio.": "Anunțul: punctele celui care servește, punctele celui care primește, numărul servitorului și partea serviciului.",
- "privato": "privat"
+ "privato": "privat",
+ "SERVE": "SERVEȘTE",
+ "RICEVE": "PRIMEȘTE",
+ "Esci dal tabellone": "Ieșire din tabelă",
+ "Per il tutto schermo su iPhone: Condividi → Aggiungi alla schermata Home": "Ecran complet pe iPhone: Partajare → Adaugă pe ecranul principal"
 });

@@ -1387,5 +1387,9 @@ I18n.add('en', {
  "Su questo telefono non c’è una voce maschile in questa lingua: la simulo abbassando il tono.": "This phone has no male voice in this language: I simulate it by lowering the pitch.",
  "Su questo telefono non c’è una voce femminile in questa lingua: la simulo alzando il tono.": "This phone has no female voice in this language: I simulate it by raising the pitch.",
  "La chiamata: punti di chi serve, punti di chi riceve, numero del battitore e lato del servizio.": "The call: server's points, receiver's points, server number and serving side.",
- "privato": "private"
+ "privato": "private",
+ "SERVE": "SERVE",
+ "RICEVE": "RECEIVE",
+ "Esci dal tabellone": "Exit scoreboard",
+ "Per il tutto schermo su iPhone: Condividi → Aggiungi alla schermata Home": "For full screen on iPhone: Share → Add to Home Screen"
 });

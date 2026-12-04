@@ -2,7 +2,7 @@
 // Si collega all'app con Referto.init(helper): usa le stesse funzioni dell'app (testi, permessi, dialoghi).
 (function () {
   let H = null;   // helper dell'app
-  const ui = { ref: null, to: null, saveTimer: null, toTimer: null };
+  const ui = { ref: null, to: null, saveTimer: null, toTimer: null, big: false };
   const LS = 'pbm-referto-libero';
 
   // colori delle maglie (scoresheet libero)
@@ -83,6 +83,7 @@
   function close() {
     window.Cloud && window.Cloud.watchReferto && window.Cloud.watchReferto(null);
     if (window.Flic) window.Flic.setHandler(null);
+    if (ui.big) setBig(false);
     wake(false);
   }
 
@@ -125,6 +126,7 @@
     // i pulsanti Flic comandano questo scoresheet finché è aperto; lo schermo resta acceso
     if (window.Flic) window.Flic.setHandler(edit ? onFlic : null, `${teamLabel(r, 0)} – ${teamLabel(r, 1)}`);
     wake(edit && st.phase !== 'end');
+    if (ui.big && window.Tabellone && st.cur) return showBoard(r, st);
     let body;
     if (st.phase === 'setup' || st.phase === 'gameover') body = (st.phase === 'gameover' ? gameOverBanner(r, st) : '') + (edit ? startForm(r, st) : `<p class="muted">${T("In attesa dell’inizio del game.")}</p>`);
     else body = board(r, st, edit);
@@ -228,10 +230,37 @@
     if (edit && st.phase === 'play' && !(H.tourById(r.tid) && Array.isArray((H.findMatch(H.tourById(r.tid), r.key) || {}).a))) b.push(`<button class="btn" data-action="ref-retire">${H.icon('flag-off')} ${T("Ritiro")}</button>`);
     if (edit && r.ev.length) b.push(`<button class="btn" data-action="ref-reset">${H.icon('restore')} ${T("Azzera la partita")}</button>`);
     if (edit && V() && V().supported()) b.push(`<button class="btn ${ui.voiceOpen ? 'primary' : ''}" data-action="ref-voice-panel">${H.icon(V().on ? 'volume' : 'volume-off')} ${V().on ? T("Voce: attiva") : T("Voce: spenta")} · ${T("impostazioni")}</button>`);
+    if (window.Tabellone && (st.phase !== 'setup' || r.ev.length)) b.push(`<button class="btn" data-action="ref-big">${H.icon('maximize')} ${T("Tabellone")}</button>`);
     if (r.ev.length) b.push(`<button class="btn" data-action="ref-pdf">${H.icon('file-download')} ${T("Scarica PDF")}</button>`);
     if (r.libero) b.push(`<button class="btn" data-action="ref-new">${H.icon('refresh')} ${T("Nuova partita")}</button>`);
     return (b.length ? `<div class="actions wrap sb-tools">${b.join('')}</div>` : '') + (edit && ui.voiceOpen ? voicePanel() : '');
   }
+
+  // tabellone a tutto schermo (modulo condiviso js/tabellone.js): segue la chiamata, punti di chi serve · di chi riceve · numero del battitore
+  function showBoard(r, st) {
+    const G = st.cur, playing = st.phase === 'play';
+    const team = i => ({ name: teamLabel(r, i), color: r.colori ? r.colori[i] : ['#1e5bd8', '#e53935'][i], score: G.score[i], sets: st.wins[i] });
+    // chi serve: nel doppio il numero del battitore (1 o 2), nel singolo e nel rally scoring niente numero
+    const serve = playing ? { team: G.serve, num: r.cfg.doppio && G.sn ? G.sn : null, name: r.cfg.doppio ? r.nomi[G.serve][G.server] : r.nomi[G.serve][0],
+      side: G.side === 'destra' ? T("Destra") : T("Sinistra") } : { team: null };
+    const last = st.games[st.games.length - 1];
+    const banner = st.phase === 'end' ? { kind: 'ok', text: `${T("Partita finita")}: ${T("vince {0}", [teamLabel(r, st.winner)])}` }
+      : st.phase === 'gameover' && last ? { kind: 'ok', text: T("Game {0} a {1}: {2}", [last.n + 1, teamLabel(r, last.winner), last.score[last.winner] + '-' + last.score[1 - last.winner]]) }
+      : G.needCC ? { kind: 'warn', text: T("Cambio campo!") }
+      : ui.to && ui.to.id === (r.id || 'libero') ? { kind: 'info', html: `${H.esc(T("Timeout {0}", [teamLabel(r, ui.to.t)]))} <b data-to-left>${toLeft()}</b>` } : null;
+    return window.Tabellone.html({
+      teams: [team(0), team(1)], serve, setsMax: r.cfg.giochi > 1 ? Score.needWins(r.cfg) : 0,
+      info: `${T("Game {0}", [G.n + 1])} · ${T("ai {0}", [r.cfg.punti[G.n] || r.cfg.punti[0]])}`,
+      labels: { serve: T("SERVE"), recv: T("RICEVE") }, banner, label: T("Tabellone"),
+      exit: { attr: 'data-action="ref-big"', label: T("Esci dal tabellone") },
+      hint: window.Tabellone.needsHome() ? T("Per il tutto schermo su iPhone: Condividi → Aggiungi alla schermata Home") : ''
+    });
+  }
+  function setBig(on) {
+    ui.big = on;
+    if (window.Tabellone) window.Tabellone.full(on);
+  }
+  if (window.Tabellone) window.Tabellone.onExit(() => { if (ui.big) { ui.big = false; H && H.render(); } });
 
   const toLeft = () => { if (!ui.to) return ''; const s = Math.max(0, Math.ceil((ui.to.end - Date.now()) / 1000)); return s ? `0:${String(s).padStart(2, '0')}` : T("tempo scaduto"); };
 
@@ -469,6 +498,7 @@
       ui.toTimer = setInterval(() => { const el = document.querySelector('[data-to-left]'); if (!el || !ui.to) { clearInterval(ui.toTimer); return; } el.textContent = toLeft(); }, 500);
       H.render();
     },
+    'ref-big': () => { setBig(!ui.big); H.render(); },
     'ref-to-end': () => { ui.to = null; clearInterval(ui.toTimer); H.render(); },
     'ref-cc': () => push('C'),
     'ref-voice': () => {
