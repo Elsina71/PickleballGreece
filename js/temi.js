@@ -139,7 +139,7 @@ const Temi = (() => {
     loaded.add(k);
     const l = document.createElement('link');
     l.rel = 'stylesheet';
-    l.href = 'https://fonts.googleapis.com/css2?' + t.fonts + '&display=swap';
+    l.href = 'fonts/temi/' + k + '.css';   // caratteri sul nostro sito (scaricati da Google Fonts)
     document.head.appendChild(l);
   }
   // Tema di partenza per chi apre l'app la prima volta.
