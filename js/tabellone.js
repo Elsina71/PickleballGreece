@@ -10,7 +10,8 @@
 //   setsMax (pallini dei game/set da vincere; 0 = niente; null = numero dei set vinti), info ('Game 1 · ai 11'),
 //   labels: { serve: 'SERVE', recv: 'RICEVE', sets: 'SET' },
 //   banner: { kind: 'warn' | 'ok' | 'info', text (o html già pronto e sicuro) } | null,
-//   exit: { attr: 'data-action="ref-big"', label }, hint, label
+//   exit: { attr: 'data-action="ref-big"', label }, hint, label,
+//   clock: tempo che resta nelle gare a tempo ('12:34'; lo scoresheet lo aggiorna ogni secondo nell'elemento [data-tempo-left]), clockLow
 // }
 (function () {
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -22,6 +23,8 @@
 .show *{box-sizing:border-box;margin:0}
 .show-top{position:relative;display:flex;align-items:center;justify-content:center;min-height:9vh;padding:.6vh 10vw;line-height:1.1}
 .show-info{font-size:min(3.6vh,2.6vw);font-weight:700;color:#9aa6b2;letter-spacing:.04em;text-align:center}
+.show-clock{margin-left:.8em;font-size:min(6vh,4vw);font-weight:900;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
+.show-clock.low{color:#ff5a5a}
 .show-exit{position:absolute;right:1.6vw;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;
   background:rgba(255,255,255,.1);color:#fff;font-size:21px;line-height:44px;text-align:center;cursor:pointer;padding:0}
 .show-court{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:1.4vw;padding:0 1.6vw 1.6vw}
@@ -55,6 +58,7 @@
 .show-hint{text-align:center;font-size:12px;color:#9aa6b2;padding:0 4vw .6vh}
 @media (orientation:portrait){
   .show-info{font-size:min(2.4vh,4.2vw)}
+  .show-clock{font-size:min(4vh,7vw)}
   .show-court,.show-court.has-srv{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1.25fr) minmax(0,1fr);gap:1.2vh 2.4vw;padding:0 2.4vw 1.6vh}
   .show-court:not(.has-srv){grid-template-rows:minmax(0,1fr)}
   .show-cell{padding:1.2vh 2vw 1.4vh}
@@ -116,6 +120,7 @@
     return `<div class="show" role="region" aria-label="${esc(M.label || 'Tabellone')}">
       <header class="show-top">
         ${M.info ? `<span class="show-info">${esc(M.info)}</span>` : ''}
+        ${M.clock ? `<span class="show-clock ${M.clockLow ? 'low' : ''}">⏱ <b data-tempo-left>${esc(M.clock)}</b></span>` : ''}
         <button type="button" class="show-exit" ${M.exit && M.exit.attr ? M.exit.attr : ''} aria-label="${esc((M.exit && M.exit.label) || 'Esci')}" title="${esc((M.exit && M.exit.label) || 'Esci')}">✕</button>
       </header>
       ${M.hint ? `<p class="show-hint">${esc(M.hint)}</p>` : ''}
