@@ -9,9 +9,14 @@
 //   'T0' / 'T1'   timeout della squadra 0 / 1
 //   'C'           cambio campo fatto (game decisivo, a metà punteggio)
 //   'R0' / 'R1'   ritiro della squadra 0 / 1
+// gara a tempo (cfg.minuti > 0): game unico e nessun limite di punteggio; vince chi è avanti allo scadere.
+//   'K<ms>'       avvio del tempo (ora di avvio in millisecondi)
+//   'E'           tempo scaduto: si gioca lo scambio in corso, poi si chiude (in parità: punto secco)
+//   'X'           tempo scaduto senza scambio in corso: si chiude subito (in parità: punto secco)
 (function () {
+  const timed = cfg => Number(cfg.minuti) > 0;
   const target = (cfg, g) => Number((cfg.punti || [])[g] || (cfg.punti || [])[0] || 11);
-  const giochi = cfg => [1, 3, 5].includes(Number(cfg.giochi)) ? Number(cfg.giochi) : 1;
+  const giochi = cfg => (timed(cfg) ? 1 : [1, 3, 5].includes(Number(cfg.giochi)) ? Number(cfg.giochi) : 1);
   const needWins = cfg => Math.ceil(giochi(cfg) / 2);
   // timeout per game: 2 nei game a 11 e 15, 3 nei game a 21
   const timeouts = (cfg, g) => (target(cfg, g) >= 21 ? 3 : 2);
@@ -19,6 +24,7 @@
   const ccCfg = cfg => Object.assign({ tra: true, durante: 'decisivo', a: 0 }, cfg.cc || {});
   const ccAt = (cfg, g) => {
     const c = ccCfg(cfg);
+    if (timed(cfg)) return 0;   // a tempo non c'è un punteggio di metà gara
     if (c.durante === 'no' || (c.durante !== 'tutti' && g !== giochi(cfg) - 1)) return 0;
     const a = Number(c.a) || Math.ceil(target(cfg, g) / 2);
     return a > 0 && a < target(cfg, g) ? a : Math.ceil(target(cfg, g) / 2);
@@ -26,7 +32,7 @@
 
   function replay(cfg, ev) {
     const doppio = cfg.doppio !== false, rally = cfg.sistema === 'rally';
-    const st = { games: [], wins: [0, 0], winner: null, retired: null, phase: 'setup', g: 0 };
+    const st = { games: [], wins: [0, 0], winner: null, retired: null, phase: 'setup', g: 0, tempo: timed(cfg), timer: 0, timeUp: false, golden: false, byTime: false };
     let G = null;
     const startGame = (s, a, b) => {
       G = {
@@ -40,6 +46,12 @@
       st.phase = 'play';
     };
     const swap = t => { G.pos[t] = [G.pos[t][1], G.pos[t][0]]; };
+    // gara a tempo: chiusura allo scadere (vince chi è avanti; in parità si passa al punto secco)
+    const closeByTime = () => {
+      const [x, y] = G.score;
+      if (x === y) { st.golden = true; return; }
+      G.winner = x > y ? 0 : 1; st.wins[G.winner]++; st.winner = G.winner; st.phase = 'end'; st.byTime = true;
+    };
     for (const e of ev || []) {
       if (st.phase === 'end') break;
       const k = e[0];
@@ -47,10 +59,19 @@
       if (!G || st.phase !== 'play') continue;
       if (k === 'T') { const t = +e[1]; if (G.to[t] < timeouts(cfg, G.n)) { G.to[t]++; G.log.push({ to: t, score: G.score.slice() }); } continue; }
       if (k === 'C') { if (G.cc && !G.ccDone) { G.ccDone = true; G.log.push({ cc: true, score: G.score.slice() }); } continue; }
+      if (k === 'K') { if (st.tempo && !st.timer) st.timer = Number(e.slice(1)) || 0; continue; }
+      if (k === 'E') { if (st.tempo && !st.timeUp) { st.timeUp = true; st.lastRally = true; G.log.push({ tempo: true, score: G.score.slice() }); } continue; }
+      if (k === 'X') { if (st.tempo && st.timeUp && st.lastRally) { st.lastRally = false; closeByTime(); } continue; }
       if (k === 'R') { st.retired = +e[1]; st.winner = 1 - st.retired; st.phase = 'end'; G.log.push({ rit: st.retired, score: G.score.slice() }); break; }
       if (k !== 'A' && k !== 'B') continue;
       if (G.cc && !G.ccDone) continue;   // prima si conferma il cambio campo
       const w = k === 'A' ? 0 : 1, srv = G.serve, line = { srv, p: G.server, sn: G.sn, w };
+      if (st.golden) {
+        // punto secco: chi vince lo scambio vince la gara, anche se non serviva
+        G.score[w]++; line.pt = true; line.golden = true; line.score = G.score.slice(); G.log.push(line);
+        G.winner = w; st.wins[w]++; st.winner = w; st.phase = 'end'; st.byTime = true;
+        continue;
+      }
       if (rally) {
         G.score[w]++;
         if (w === srv) { if (doppio) swap(srv); }
@@ -68,6 +89,11 @@
       }
       line.score = G.score.slice();
       G.log.push(line);
+      if (st.tempo) {
+        // a tempo non c'è limite di punteggio: si chiude solo allo scadere, dopo l'ultimo scambio
+        if (st.lastRally) { st.lastRally = false; closeByTime(); }
+        continue;
+      }
       const tg = target(cfg, G.n), [x, y] = G.score;
       if ((x >= tg || y >= tg) && Math.abs(x - y) >= 2) {
         G.winner = x > y ? 0 : 1;
@@ -79,9 +105,9 @@
     st.g = G ? G.n : 0;
     st.cur = G;
     if (G) {
+      G.call = rally || !doppio || !G.sn ? `${G.score[G.serve]}-${G.score[1 - G.serve]}` : `${G.score[G.serve]}-${G.score[1 - G.serve]}-${G.sn}`;
       // lato da cui si serve: in doppio quello in cui si trova chi serve, in singolo destra con punteggio pari
       G.side = doppio ? (G.pos[G.serve][0] === G.server ? 'destra' : 'sinistra') : (G.score[G.serve] % 2 === 0 ? 'destra' : 'sinistra');
-      G.call = rally || !doppio || !G.sn ? `${G.score[G.serve]}-${G.score[1 - G.serve]}` : `${G.score[G.serve]}-${G.score[1 - G.serve]}-${G.sn}`;
       G.toLeft = [0, 1].map(t => timeouts(cfg, G.n) - G.to[t]);
       G.needCC = G.cc && !G.ccDone && st.phase === 'play';
       // lato dello schermo: si cambia a ogni game e a metà del game decisivo
@@ -96,9 +122,9 @@
   // Risultato per il torneo: set completati (e ritiro).
   function result(cfg, st) {
     const sets = st.games.filter(g => g.winner != null).map(g => g.score.slice());
-    return { sets, forfeit: st.retired == null ? null : st.retired === 0 ? 'a' : 'b', winner: st.winner };
+    return { sets, forfeit: st.retired == null ? null : st.retired === 0 ? 'a' : 'b', winner: st.winner, tempo: !!st.tempo };
   }
 
-  window.Score = { replay, result, target, giochi, timeouts, ccAt, ccCfg, needWins };
+  window.Score = { replay, result, target, giochi, timeouts, ccAt, ccCfg, needWins, timed };
   if (typeof module !== 'undefined') module.exports = window.Score;
 })();

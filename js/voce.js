@@ -12,15 +12,18 @@
     en: { e: ' and ', destra: 'right', sinistra: 'left', undo: 'Correction.', retired: 'Retirement. Match to {0}.', end: 'Match to {0}.',
       game: 'Game to {0}, {1}. Change ends.', wait: 'Waiting for the next game.', start: 'Game {0}. {1} to serve.', sideOut: 'Side out.', cc: 'Change ends.',
       ccDone: 'Ends changed.', timeout: 'Timeout, {0}.', restored: 'Match restored.', askReset: 'Reset the match? Hold the button again to confirm.',
-      reset: 'Match reset.', on: 'Voice on.', sample: 'nine, seven, two, left.' },
+      reset: 'Match reset.', on: 'Voice on.', sample: 'nine, seven, two, left.',
+      timeStart: 'Time started: {0} minutes.', lastMin: 'Last minute.', timeUp: 'Time is up. Last rally.', golden: 'Tie. Sudden death point: the rally winner wins the match.' },
     it: { e: ' e ', destra: 'destra', sinistra: 'sinistra', undo: 'Annullato.', retired: 'Ritiro. Vince {0}.', end: 'Partita finita. Vince {0}.',
       game: 'Game a {0}, {1}. Cambio campo.', wait: 'In attesa del prossimo game.', start: 'Game {0}. Serve {1}.', sideOut: 'Cambio servizio.', cc: 'Cambio campo.',
       ccDone: 'Campo cambiato.', timeout: 'Timeout {0}.', restored: 'Partita ripristinata.', askReset: 'Azzerare la partita? Tieni premuto di nuovo per confermare.',
-      reset: 'Partita azzerata.', on: 'Voce attiva.', sample: '9, 7, 2, sinistra.' },
+      reset: 'Partita azzerata.', on: 'Voce attiva.', sample: '9, 7, 2, sinistra.',
+      timeStart: 'Tempo avviato: {0} minuti.', lastMin: 'Ultimo minuto.', timeUp: 'Tempo scaduto. Ultimo scambio.', golden: 'Parità. Punto secco: chi vince lo scambio vince la gara.' },
     el: { e: ' και ', destra: 'δεξιά', sinistra: 'αριστερά', undo: 'Αναίρεση.', retired: 'Αποχώρηση. Νικά {0}.', end: 'Τέλος αγώνα. Νικά {0}.',
       game: 'Γκέιμ για {0}, {1}. Αλλαγή γηπέδου.', wait: 'Αναμονή για το επόμενο γκέιμ.', start: 'Γκέιμ {0}. Σερβίρει {1}.', sideOut: 'Αλλαγή σερβίς.', cc: 'Αλλαγή γηπέδου.',
       ccDone: 'Έγινε αλλαγή γηπέδου.', timeout: 'Τάιμ άουτ, {0}.', restored: 'Ο αγώνας επανήλθε.', askReset: 'Μηδενισμός του αγώνα; Κράτησε ξανά πατημένο για επιβεβαίωση.',
-      reset: 'Ο αγώνας μηδενίστηκε.', on: 'Η φωνή ενεργοποιήθηκε.', sample: '9, 7, 2, αριστερά.' }
+      reset: 'Ο αγώνας μηδενίστηκε.', on: 'Η φωνή ενεργοποιήθηκε.', sample: '9, 7, 2, αριστερά.',
+      timeStart: 'Ο χρόνος ξεκίνησε: {0} λεπτά.', lastMin: 'Τελευταίο λεπτό.', timeUp: 'Ο χρόνος τελείωσε. Τελευταίος πόντος.', golden: 'Ισοπαλία. Χρυσός πόντος: όποιος κερδίσει τον πόντο κερδίζει τον αγώνα.' }
   };
   let lingua = 'en';
   const L = () => FRASI[lingua] || FRASI.en;

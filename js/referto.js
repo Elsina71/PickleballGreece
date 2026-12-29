@@ -43,6 +43,7 @@
     const doppio = nomi[0].length === 2 && nomi[1].length === 2;
     const c = t.config;
     const cfg = { sistema: c.sistema === 'rally' ? 'rally' : 'sideout', doppio, giochi: Number(c.sets) === 3 ? 3 : 1, punti: [c.punti, c.punti, c.puntiDecisivo].map(Number),
+      minuti: Number(c.minutiGara) || 0,
       cc: { tra: c.ccTra !== false, durante: ['no', 'tutti'].includes(c.ccDurante) ? c.ccDurante : 'decisivo', a: Number(c.ccA) || 0 } };
     return { m, nomi, cfg };
   }
@@ -120,7 +121,7 @@
     const back = r.libero ? `<a href="#/tornei">${T("{0} Tornei", [H.icon('arrow-left')])}</a>` : `<a href="#/tornei/${r.tid}">${T("{0} Torneo", [H.icon('arrow-left')])}</a>`;
     const head = `<div class="sb-head"><p>${back}</p>
       <h1 class="sb-title">${H.icon('clipboard-text')} ${r.libero ? T("Scoresheet libero") : T("Scoresheet")}</h1>
-      <p class="muted small">${t ? H.esc(t.nome) + ' · ' : ''}${sistemaLabel(r.cfg)} · ${r.cfg.giochi === 1 ? T("game unico") : T("{0} game su {1}", [Score.needWins(r.cfg), r.cfg.giochi])} · ${T("ai {0}", [r.cfg.punti[0]])}${r.cfg.giochi > 1 && r.cfg.punti[r.cfg.giochi - 1] !== r.cfg.punti[0] ? ' ' + T("(decisivo ai {0})", [r.cfg.punti[r.cfg.giochi - 1]]) : ''} · ${ccText(r.cfg)}</p></div>`;
+      <p class="muted small">${t ? H.esc(t.nome) + ' · ' : ''}${sistemaLabel(r.cfg)} · ${Number(r.cfg.minuti) > 0 ? T("gara a tempo da {0} minuti, senza limite di punteggio: vince chi è avanti allo scadere (in parità punto secco)", [r.cfg.minuti]) : `${r.cfg.giochi === 1 ? T("game unico") : T("{0} game su {1}", [Score.needWins(r.cfg), r.cfg.giochi])} · ${T("ai {0}", [r.cfg.punti[0]])}${r.cfg.giochi > 1 && r.cfg.punti[r.cfg.giochi - 1] !== r.cfg.punti[0] ? ' ' + T("(decisivo ai {0})", [r.cfg.punti[r.cfg.giochi - 1]]) : ''} · ${ccText(r.cfg)}`}</p></div>`;
     if (!r.libero && !r.loaded) return head + `<p class="muted">${T("Caricamento…")}</p>`;
     if (!edit && !r.ev.length) return head + H.empty(T("Lo scoresheet di questa gara non è ancora iniziato."), 'clipboard-text');
     // i pulsanti Flic comandano questo scoresheet finché è aperto; lo schermo resta acceso
@@ -201,8 +202,14 @@
     const to = ui.to && ui.to.id === (r.id || 'libero') ? `<div class="notice sb-banner">${H.icon('clock-pause')} <span>${T("Timeout {0}", [H.esc(teamLabel(r, ui.to.t))])}: <strong data-to-left>${toLeft()}</strong></span>
       <button class="btn small" data-action="ref-to-end">${T("Riprendi")}</button></div>` : '';
     const end = st.phase === 'end' ? endBanner(r, st, edit) : '';
-    return `${end}${cc}${to}
-      <div class="sb-call"><span class="muted small">${T("Chiamata")}</span> <strong>${G.call}</strong> <span class="muted small">${T("Game {0}", [G.n + 1])}</span></div>
+    const tempo = !st.tempo || st.phase === 'end' ? ''
+      : st.golden ? `<div class="notice warn-box sb-banner">${H.icon('bolt')} <span><strong>${T("Parità allo scadere: punto secco!")}</strong> ${T("Chi vince il prossimo scambio vince la gara.")}</span></div>`
+      : st.timeUp ? `<div class="notice warn-box sb-banner">${H.icon('alarm')} <span><strong>${T("Tempo scaduto!")}</strong> ${T("Segna l’ultimo scambio: poi la gara si chiude e vince chi è avanti.")}</span>
+        ${edit ? `<button class="btn small" data-action="ref-tempo-close">${T("Nessuno scambio in corso: chiudi")}</button>` : ''}</div>`
+      : !st.timer ? `<div class="notice sb-banner">${H.icon('clock-play')} <span><strong>${T("Gara a tempo: {0} minuti", [r.cfg.minuti])}</strong> ${T("Avvia il tempo al primo servizio (parte comunque al primo scambio segnato).")}</span>
+        ${edit ? `<button class="btn small primary" data-action="ref-tempo-start">${H.icon('player-play')} ${T("Avvia il tempo")}</button>` : ''}</div>` : '';
+    return `${end}${cc}${to}${tempo}
+      <div class="sb-call">${st.tempo && st.timer && st.phase !== 'end' ? `<span class="sb-clock ${tempoLeft(r, st) <= 60000 ? 'low' : ''}">${H.icon('clock')} <strong data-tempo-left>${fmtLeft(tempoLeft(r, st))}</strong></span> ` : ''}<span class="muted small">${T("Chiamata")}</span> <strong>${G.call}</strong> <span class="muted small">${T("Game {0}", [G.n + 1])}</span></div>
       <div class="sb-court">${order.map(half).join('')}</div>`;
   }
 
@@ -216,7 +223,7 @@
     else if (mgr) act = `<button class="btn small primary" data-action="ref-confirm" data-id="${r.id}">${T("{0} Conferma il risultato", [H.icon('circle-check')])}</button>`;
     else if (r.stato === 'finito') act = `<span class="badge">${T("In attesa di conferma dell’organizzatore")}</span>`;
     else act = `<button class="btn small primary" data-action="ref-send">${T("{0} Invia il risultato", [H.icon('send')])}</button>`;
-    return `<div class="notice ok sb-banner">${H.icon('trophy')} <span><strong>${T("Partita finita")}</strong>: ${T("vince {0}", [H.esc(teamLabel(r, st.winner))])} ${sets ? '(' + sets + ')' : ''}${st.retired != null ? ' — ' + T("ritiro di {0}", [H.esc(teamLabel(r, st.retired))]) : ''}</span> ${act}</div>`;
+    return `<div class="notice ok sb-banner">${H.icon('trophy')} <span><strong>${T("Partita finita")}</strong>: ${T("vince {0}", [H.esc(teamLabel(r, st.winner))])} ${sets ? '(' + sets + (st.byTime ? ' ' + T("a tempo") : '') + ')' : ''}${st.retired != null ? ' — ' + T("ritiro di {0}", [H.esc(teamLabel(r, st.retired))]) : ''}</span> ${act}</div>`;
   }
 
   function history(r, st) {
@@ -246,11 +253,14 @@
     const last = st.games[st.games.length - 1];
     const banner = st.phase === 'end' ? { kind: 'ok', text: `${T("Partita finita")}: ${T("vince {0}", [teamLabel(r, st.winner)])}` }
       : st.phase === 'gameover' && last ? { kind: 'ok', text: T("Game {0} a {1}: {2}", [last.n + 1, teamLabel(r, last.winner), last.score[last.winner] + '-' + last.score[1 - last.winner]]) }
+      : st.golden ? { kind: 'warn', text: T("Punto secco: chi vince lo scambio vince la gara") }
+      : st.timeUp ? { kind: 'warn', text: T("Tempo scaduto: ultimo scambio") }
       : G.needCC ? { kind: 'warn', text: T("Cambio campo!") }
       : ui.to && ui.to.id === (r.id || 'libero') ? { kind: 'info', html: `${H.esc(T("Timeout {0}", [teamLabel(r, ui.to.t)]))} <b data-to-left>${toLeft()}</b>` } : null;
     return window.Tabellone.html({
       teams: [team(0), team(1)], serve, setsMax: r.cfg.giochi > 1 ? Score.needWins(r.cfg) : 0,
-      info: `${T("Game {0}", [G.n + 1])} · ${T("ai {0}", [r.cfg.punti[G.n] || r.cfg.punti[0]])}`,
+      info: st.tempo ? T("Gara a tempo · {0} min", [r.cfg.minuti]) : `${T("Game {0}", [G.n + 1])} · ${T("ai {0}", [r.cfg.punti[G.n] || r.cfg.punti[0]])}`,
+      clock: st.tempo && st.phase !== 'end' ? fmtLeft(tempoLeft(r, st)) : '', clockLow: st.tempo && st.timer && tempoLeft(r, st) <= 60000,
       labels: { serve: T("SERVE"), recv: T("RICEVE") }, banner, label: T("Tabellone"),
       exit: { attr: 'data-action="ref-big"', label: T("Esci dal tabellone") },
       hint: window.Tabellone.needsHome() ? T("Per il tutto schermo su iPhone: Condividi → Aggiungi alla schermata Home") : ''
@@ -261,6 +271,22 @@
     if (window.Tabellone) window.Tabellone.full(on);
   }
   if (window.Tabellone) window.Tabellone.onExit(() => { if (ui.big) { ui.big = false; H && H.render(); } });
+
+  // ---------- gara a tempo: conto alla rovescia ----------
+  const tempoLeft = (r, st) => (st.timer ? Math.max(0, st.timer + r.cfg.minuti * 60000 - Date.now()) : r.cfg.minuti * 60000);
+  const fmtLeft = ms => { const s = Math.ceil(ms / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+  const tempoSaid = {};
+  // ogni secondo: si aggiorna il tempo sullo schermo; ultimo minuto a voce; allo scadere chi segna registra «tempo scaduto»
+  setInterval(() => {
+    const r = cur();
+    if (!r || !r.cfg || !Number(r.cfg.minuti) || !/^#\/referto/.test(location.hash)) return;
+    const st = Score.replay(r.cfg, r.ev);
+    if (!st.timer || st.phase === 'end') return;
+    const left = tempoLeft(r, st), key = (r.id || 'libero') + ':' + st.timer;
+    document.querySelectorAll('[data-tempo-left]').forEach(el => { const c = el.closest('.sb-clock, .show-clock'); el.textContent = fmtLeft(left); if (c) c.classList.toggle('low', left <= 60000); });
+    if (left <= 60000 && left > 0 && !tempoSaid[key]) { tempoSaid[key] = 1; if (window.Voce && window.Voce.on) window.Voce.say(window.Voce.frase('lastMin')); }
+    if (left <= 0 && !st.timeUp && canEdit(r) && st.phase === 'play') push('E');
+  }, 1000);
 
   const toLeft = () => { if (!ui.to) return ''; const s = Math.max(0, Math.ceil((ui.to.end - Date.now()) / 1000)); return s ? `0:${String(s).padStart(2, '0')}` : T("tempo scaduto"); };
 
@@ -273,6 +299,9 @@
     const last = r.ev[r.ev.length - 1] || '';
     if (kind !== 'undo' && last[0] === 'T') txt = V().frase('timeout', V().teamText(r.nomi[Number(last[1])]));
     if (kind !== 'undo' && last === 'C') txt = `${V().frase('ccDone')} ${V().callText(after.cur)}.`;
+    if (kind !== 'undo' && last === 'E') txt = V().frase('timeUp');
+    else if (kind !== 'undo' && last[0] === 'K') txt = V().frase('timeStart', r.cfg.minuti);
+    else if (kind !== 'undo' && after.golden && !before.golden) txt = V().frase('golden');
     V().say(txt);
   }
   // scelta della voce: stile (donna/uomo, calda/squillante), voce del dispositivo, tono e velocità
@@ -315,6 +344,8 @@
     if (!r || !canEdit(r)) return;
     const before = Score.replay(r.cfg, r.ev);
     if (before.phase === 'end') return;   // partita finita: si può solo annullare
+    // gara a tempo: se il refertista non ha avviato il tempo, parte al primo scambio
+    if (before.tempo && !before.timer && before.phase === 'play' && [].concat(e).some(x => x === 'A' || x === 'B')) r.ev.push('K' + Date.now());
     [].concat(e).forEach(x => r.ev.push(x));
     ui.undoReset = null;
     if (!r.libero && r.stato === 'finito') r.stato = 'live';
@@ -490,6 +521,8 @@
       else window.prompt(T("Copia"), d.txt);
     },
     'ref-rally': d => push(Number(d.w) === 0 ? 'A' : 'B'),
+    'ref-tempo-start': () => push('K' + Date.now()),
+    'ref-tempo-close': () => { if (confirm(T("Chiudere la gara adesso, senza un ultimo scambio? Vince chi è avanti (in parità si gioca il punto secco)."))) push('X'); },
     'ref-to': d => {
       const r = cur(); if (!r) return;
       push('T' + d.t);
